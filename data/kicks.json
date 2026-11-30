@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T00:02:16.889Z",
+  "generatedAt": "2026-11-30T00:07:47.003Z",
   "lifetime": [
     {
       "username": "eliyahuasis",
@@ -15,7 +15,7 @@
     },
     {
       "username": "MasterPop568",
-      "quantity": 26500
+      "quantity": 27500
     },
     {
       "username": "TrizZz43",
@@ -42,5 +42,10 @@
       "quantity": 13500
     }
   ],
-  "weekly": []
+  "weekly": [
+    {
+      "username": "MasterPop568",
+      "quantity": 1000
+    }
+  ]
 }
