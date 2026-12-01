@@ -1,7 +1,13 @@
 {
-  "generatedAt": "2026-12-01T04:07:14.501Z",
+  "generatedAt": "2026-12-01T22:42:38.654Z",
   "period": "2026-12",
   "code": "PF5",
   "monthlyReward": 2500,
-  "players": []
+  "players": [
+    {
+      "name": "K***n",
+      "wagered": 6225,
+      "avatar": "https://avatars.fastly.steamstatic.com/57bc2c458fc487a8c06666178a12204055d72592_full.jpg"
+    }
+  ]
 }
