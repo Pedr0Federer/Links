@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T15:57:40.969Z",
+  "generatedAt": "2026-12-01T16:03:09.811Z",
   "lifetime": [
     {
       "username": "eliyahuasis",
@@ -77,6 +77,10 @@
     },
     {
       "username": "NadavAck",
+      "quantity": 500
+    },
+    {
+      "username": "Nahman10",
       "quantity": 500
     }
   ]
