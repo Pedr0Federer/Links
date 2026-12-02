@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T14:22:14.730Z",
+  "generatedAt": "2026-12-02T14:27:45.392Z",
   "lifetime": [
     {
       "username": "eliyahuasis",
@@ -22,6 +22,10 @@
       "quantity": 26000
     },
     {
+      "username": "therealfaruki",
+      "quantity": 24000
+    },
+    {
       "username": "2PAC_3D",
       "quantity": 18000
     },
@@ -36,13 +40,13 @@
     {
       "username": "Yuvalyhezkel1",
       "quantity": 15000
-    },
-    {
-      "username": "RyoukoN",
-      "quantity": 13500
     }
   ],
   "weekly": [
+    {
+      "username": "therealfaruki",
+      "quantity": 12500
+    },
     {
       "username": "AngryBlure",
       "quantity": 5000
@@ -56,6 +60,10 @@
       "quantity": 3000
     },
     {
+      "username": "FirefoxOG",
+      "quantity": 3000
+    },
+    {
       "username": "liorbond",
       "quantity": 3000
     },
@@ -64,23 +72,15 @@
       "quantity": 3000
     },
     {
-      "username": "FirefoxOG",
-      "quantity": 2000
-    },
-    {
       "username": "RoieM",
-      "quantity": 2000
+      "quantity": 2500
     },
     {
       "username": "Fizxxx",
       "quantity": 1000
     },
     {
-      "username": "HARELzzz4",
-      "quantity": 1000
-    },
-    {
-      "username": "SmokeOnWater",
+      "username": "Kenentv",
       "quantity": 1000
     }
   ]
