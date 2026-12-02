@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T14:16:42.232Z",
+  "generatedAt": "2026-12-02T14:22:14.730Z",
   "lifetime": [
     {
       "username": "eliyahuasis",
@@ -15,7 +15,7 @@
     },
     {
       "username": "MasterPop568",
-      "quantity": 28500
+      "quantity": 29500
     },
     {
       "username": "TrizZz43",
@@ -52,6 +52,10 @@
       "quantity": 3500
     },
     {
+      "username": "MasterPop568",
+      "quantity": 3000
+    },
+    {
       "username": "liorbond",
       "quantity": 3000
     },
@@ -60,7 +64,11 @@
       "quantity": 3000
     },
     {
-      "username": "MasterPop568",
+      "username": "FirefoxOG",
+      "quantity": 2000
+    },
+    {
+      "username": "RoieM",
       "quantity": 2000
     },
     {
@@ -72,15 +80,7 @@
       "quantity": 1000
     },
     {
-      "username": "FirefoxOG",
-      "quantity": 1000
-    },
-    {
       "username": "SmokeOnWater",
-      "quantity": 1000
-    },
-    {
-      "username": "RoieM",
       "quantity": 1000
     }
   ]
