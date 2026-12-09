@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:24:53.241Z",
+  "generatedAt": "2026-12-09T22:30:24.066Z",
   "lifetime": [
     {
       "username": "MasterPop568",
@@ -34,12 +34,12 @@
       "quantity": 18000
     },
     {
-      "username": "devidtur",
-      "quantity": 17500
+      "username": "FirefoxOG",
+      "quantity": 17950
     },
     {
-      "username": "FirefoxOG",
-      "quantity": 16950
+      "username": "devidtur",
+      "quantity": 17500
     }
   ],
   "weekly": [
@@ -49,6 +49,10 @@
     },
     {
       "username": "OmriMizrahi",
+      "quantity": 1000
+    },
+    {
+      "username": "FirefoxOG",
       "quantity": 1000
     },
     {
