@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T15:32:30.541Z",
+  "generatedAt": "2026-12-14T15:37:56.093Z",
   "lifetime": [
     {
       "username": "MasterPop568",
@@ -31,7 +31,7 @@
     },
     {
       "username": "AVIathol",
-      "quantity": 19480
+      "quantity": 20480
     },
     {
       "username": "2PAC_3D",
@@ -42,5 +42,10 @@
       "quantity": 17500
     }
   ],
-  "weekly": []
+  "weekly": [
+    {
+      "username": "AVIathol",
+      "quantity": 1000
+    }
+  ]
 }
