@@ -413,11 +413,16 @@ main, footer { position: relative; z-index: 1; }
 .scene {
     position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw;
     overflow: hidden; pointer-events: none;
-    -webkit-mask: linear-gradient(180deg, transparent, #000 110px, #000 calc(100% - 110px), transparent);
-    mask: linear-gradient(180deg, transparent, #000 110px, #000 calc(100% - 110px), transparent);
+    contain: layout paint style;
 }
 .scene > * { position: absolute; }
-.scene:not(.play) *, .scene:not(.play) *::before { animation-play-state: paused !important; }
+/* מעבר רך בין האזורים: שכבות צבע פשוטות למעלה ולמטה במקום mask (זול הרבה יותר לציור בגלילה) */
+.scene::before, .scene::after { content: ""; position: absolute; left: 0; right: 0; height: 110px; z-index: 4; pointer-events: none; }
+.scene::before { top: 0; background: linear-gradient(var(--screen), rgba(20, 6, 4, 0)); }
+.scene::after { bottom: 0; background: linear-gradient(rgba(20, 6, 4, 0), var(--screen)); }
+.scene-lanterns::before { display: none; }
+.scene-lanterns .lantern, .scene-lanterns .rope { z-index: 5; }
+.scene:not(.play) *, .scene:not(.play) *::before, .title-screen:not(.play) *, .title-screen:not(.play) *::before { animation-play-state: paused !important; }
 .scene svg { shape-rendering: crispEdges; }
 
 /* עולם 1 - ערוצים: עיר בדמדומים, חלונות נדלקים ונכבים */
@@ -431,7 +436,6 @@ main, footer { position: relative; z-index: 1; }
 /* עולם 2 - חסויות: פנסים תלויים שמתנדנדים וניצוצות זהב */
 .scene-lanterns {
     background: linear-gradient(180deg, transparent 0, #1c0614 120px, #3a0c1c 55%, #4a1218 100%);
-    -webkit-mask: linear-gradient(180deg, #000 calc(100% - 110px), transparent); mask: linear-gradient(180deg, #000 calc(100% - 110px), transparent);
 }
 .scene-lanterns .rope { top: 2px; left: 0; width: 100%; height: 26px; }
 .scene-lanterns .lantern { width: 22px; transform-origin: 50% 0; animation: swing 3.2s ease-in-out infinite alternate; }
@@ -555,8 +559,8 @@ main, footer { position: relative; z-index: 1; }
         [..."PF17"].forEach((ch, i) => setTimeout(() => {
             slots[i].textContent = ch;
             if (i === 3) document.getElementById("cheatOk").textContent = "הקוד הופעל: 17% הנחה על הבשמים";
-        }, PF.reducedMotion ? 0 : 260 * (i + 1)));
-    }, { threshold: 0.6 });
+        }, PF.reducedMotion ? 0 : 120 * (i + 1)));
+    }, { threshold: 0.15 });
 
     /* ---------- HIGH SCORES ---------- */
     PF.watchLeaderboard(d => {
@@ -779,7 +783,10 @@ main, footer { position: relative; z-index: 1; }
 
     /* אנימציה רצה רק באזור שעל המסך */
     if ("IntersectionObserver" in window) {
-        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("play", e.isIntersecting); }); });
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("play", e.isIntersecting); }); }, { rootMargin: "300px 0px" });
+        /* מסך הפתיחה: האנימציות שלו נעצרות כשגוללים רחוק ממנו */
+        var heroEl = document.getElementById("start");
+        heroEl.classList.add("play"); io.observe(heroEl);
         document.querySelectorAll(".scene").forEach(function (el) { io.observe(el); });
     } else document.querySelectorAll(".scene").forEach(function (el) { el.classList.add("play"); });
 })();
