@@ -1,1392 +1,788 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PedroFederer | Official Links</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#140604">
+<title>PedroFederer | Official Links</title>
+<link rel="icon" type="image/png" href="assets/images/favicon-circle-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-circle-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon-circle-180.png">
+<link rel="preload" as="image" href="assets/images/tiger-pixel.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PedroFederer — טייגר ארקייד (האתר הרשמי)
+   האתר הוא משחק ארקייד ישן. הנמר הוא דמות פיקסל - הגיבור
+   של המשחק. כשגוללים, הנמר רץ לאורך פס השלב בתחתית ואוסף
+   מטבע בכל אזור. לוחצים עליו - הוא שואג.
+   הרשתות הן "בחירת שלב", הקוד הוא צ'יט, הלידרבורד הוא
+   טבלת HIGH SCORES, והתומכים רצים כמו כתוביות סיום.
+   ============================================================ */
+:root {
+    --gold: #ffcc33;
+    --gold-hi: #ffde6a;
+    --amber: #ff9900;
+    --ivory: #fff6cf;
+    --leaf: #ff6a2b;
+    --red: #e8361e;
+    --red-deep: #8f1a0c;
+    --kick: #53fc18;
+    --screen: #140604;
+    --screen-2: #24090a;
+    --muted: rgba(255, 246, 207, 0.62);
+    --pixel: 'Press Start 2P', 'Rubik', monospace;
+    --he: 'Rubik', system-ui, sans-serif;
+    --body: 'Rubik', system-ui, sans-serif;
+    --hud-h: 58px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+    font-family: var(--body);
+    color: var(--ivory);
+    background: var(--screen);
+    overflow-x: clip;
+    padding-bottom: calc(var(--hud-h) + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+}
+/* קווי סריקה של מסך CRT - שכבה סטטית אחת, בלי אנימציה */
+body::after {
+    content: ""; position: fixed; inset: 0; z-index: 80; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 4px);
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.wrap { width: min(860px, 100% - 28px); margin-inline: auto; }
+.px { font-family: var(--pixel); font-weight: 400; }
+.pixelated { image-rendering: pixelated; shape-rendering: crispEdges; }
 
-    <link rel="icon" type="image/png" href="assets/images/favicon-circle-64.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-circle-32.png">
-    <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon-circle-64.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon-circle-180.png">
+/* מסגרת "פיקסלית" - צל מדורג במקום רדיוס */
+.frame {
+    background: var(--screen-2);
+    box-shadow:
+        0 -4px 0 0 var(--fc, var(--gold)), 0 4px 0 0 var(--fc, var(--gold)),
+        -4px 0 0 0 var(--fc, var(--gold)), 4px 0 0 0 var(--fc, var(--gold)),
+        0 0 0 4px var(--screen), 8px 8px 0 4px rgba(0, 0, 0, 0.5);
+}
 
-    <!-- Preload/preconnect - מתחילים להוריד את הנכסים הקריטיים (וידאו האינטרו, תמונת הפרופיל, גופן חיצוני)
-         מוקדם ככל האפשר, במקביל לפרסור ה-HTML, במקום לחכות שהדפדפן יגיע אליהם בהמשך המסמך -->
-    <link rel="preload" as="video" href="assets/media/intro.mp4?v=10.22-leaderboard-auto-rollover" type="video/mp4">
-    <link rel="preload" as="image" href="assets/images/profile.jpg">
-    <link rel="preload" as="image" href="assets/images/bg-jungle.webp">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+/* ================= סרגל ניווט עליון ================= */
+.topnav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 70;
+    display: flex; align-items: center; gap: 6px;
+    height: 54px; padding: 0 10px;
+    background: #000; border-bottom: 4px solid transparent;
+    border-image: linear-gradient(90deg, var(--red), var(--amber), var(--gold)) 1;
+}
+.topnav .home { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; }
+.topnav .home img { width: 36px; height: 36px; image-rendering: pixelated; }
+.topnav nav { flex: 1; display: flex; justify-content: space-around; gap: 2px; max-width: 620px; margin-inline: auto; }
+.topnav nav a {
+    padding: 9px 8px; font-weight: 800; font-size: 0.9rem; color: var(--muted); white-space: nowrap;
+}
+.topnav nav a:hover, .topnav nav a:focus-visible { color: var(--gold-hi); }
+.topnav nav a.on { background: var(--gold); color: #120a00; box-shadow: 3px 3px 0 #8a5600; }
 
-    <link rel="stylesheet" href="style.css?v=10.22-leaderboard-auto-rollover">
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
+/* ================= מסך פתיחה ================= */
+.title-screen {
+    min-height: calc(100svh - var(--hud-h));
+    padding-top: 74px !important;
+    display: grid;
+    place-content: center;
+    gap: 18px;
+    padding: 30px 16px;
+    text-align: center;
+    /* שמיים של שקיעה: סגול-בורדו למעלה, כתום-אדום ליד האופק */
+    background: linear-gradient(180deg, #12040c 0, #2a0716 calc(var(--hz, 76%) * 0.36), #5a1018 calc(var(--hz, 76%) * 0.68), #9a2a12 calc(var(--hz, 76%) * 0.92), #c8461a var(--hz, 76%), #140604 var(--hz, 76%));
+}
+.hero-tiger { justify-self: center; width: min(300px, 72vw); height: auto; image-rendering: pixelated; animation: bob 1.2s steps(2) infinite; filter: drop-shadow(6px 6px 0 rgba(0, 0, 0, 0.55)); }
+@keyframes bob { 50% { translate: 0 -6px; } }
+.game-title { font-size: clamp(1.9rem, 10vw, 4.6rem); line-height: 1.2; color: var(--gold); text-shadow: 4px 4px 0 #8a5600, 8px 8px 0 rgba(0, 0, 0, 0.6); direction: ltr; }
+.press-start {
+    justify-self: center;
+    padding: 12px 20px;
+    font-family: var(--pixel); font-size: 1rem; color: var(--gold-hi);
+    animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.press-start:hover, .press-start:focus-visible { animation: none; }
 
-    <!-- script.js נטען מוקדם עם defer - מתחיל להוריד אותו מיד (במקביל לפרסור ה-HTML) במקום להמתין
-         שהפרסר יגיע לתחתית הגוף, בלי לחסום את הרינדור (defer מריץ אותו רק אחרי שה-DOM מוכן) -->
-    <script src="script.js?v=10.22-leaderboard-auto-rollover" defer></script>
+/* ================= כותרות שלב ================= */
+.stage { padding: 60px 0 40px; }
+.stage-head { text-align: center; margin-bottom: 26px; }
+.stage-head small { display: block; margin-bottom: 12px; font-family: var(--pixel); color: var(--leaf); font-size: 0.7rem; direction: ltr; }
+/* כותרות בעברית: Rubik עבה עם צל "פיקסלי" מדורג - רטרו אבל קריא */
+.stage-head h2 { font-family: var(--he); font-weight: 900; font-size: clamp(2.4rem, 11vw, 4.2rem); line-height: 1; color: var(--gold-hi); text-shadow: 3px 3px 0 #8a5600, 6px 6px 0 rgba(0, 0, 0, 0.6); }
+.stage-head h2.en { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.5rem, 7.4vw, 3rem); line-height: 1.2; }
+
+/* ================= בחירת שלב: הרשתות ================= */
+.levels { display: grid; gap: 14px; }
+.level {
+    display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 14px;
+    padding: 14px 16px;
+}
+.level .ic { width: 56px; height: 56px; display: grid; place-items: center; }
+.level .ic img { filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.45)); }
+.level .ic img { width: 40px; height: 40px; object-fit: contain; }
+.level b { display: block; margin-bottom: 8px; font-family: var(--pixel); font-weight: 400; font-size: 16px; line-height: 1.25; letter-spacing: 0.08em; direction: ltr; text-align: right; color: var(--ivory); }
+.level small { color: var(--muted); font-size: 0.95rem; font-weight: 600; }
+.level .go { font-family: var(--pixel); font-size: 0.8rem; color: var(--gold); }
+.level .go::before { content: "▶ "; }
+/* כל אזור במסגרת בצבע אחר מהלוגו: צהוב, כתום, אדום */
+.cheat.frame { --fc: var(--amber); }
+.hs.frame { --fc: var(--red); }
+.level:hover, .level:focus-visible { background: #3a0f0a; }
+.level:hover .go, .level:focus-visible .go { animation: blink 0.5s steps(1) infinite; }
+.level.boss { box-shadow: 0 -4px 0 0 var(--kick), 0 4px 0 0 var(--kick), -4px 0 0 0 var(--kick), 4px 0 0 0 var(--kick), 8px 8px 0 4px rgba(0, 0, 0, 0.5); }
+.level.boss .go { color: var(--kick); }
+.tag { display: inline-block; margin-inline-start: 8px; padding: 2px 6px; background: var(--kick); color: #000; font-size: 0.7rem; font-weight: 800; vertical-align: middle; }
+
+/* ================= צ'יט קוד ================= */
+.cheat { padding: 22px 18px; text-align: center; }
+.cheat-input { display: flex; justify-content: center; gap: 8px; margin: 14px 0; direction: ltr; }
+.cheat-input span {
+    width: 52px; height: 64px; display: grid; place-items: center;
+    background: #000; color: var(--gold); font-family: var(--pixel); font-size: 1.8rem;
+    box-shadow: inset 0 0 0 3px var(--red);
+}
+.cheat-ok { font-family: var(--he); font-weight: 900; font-size: 1.15rem; line-height: 1.4; color: var(--gold-hi); min-height: 1.4em; }
+.sponsor {
+    display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    padding: 10px 16px 10px 20px; background: #000; box-shadow: inset 0 0 0 3px var(--gold);
+    text-align: right;
+}
+.sponsor img { width: 46px; height: 46px; padding: 5px; border-radius: 50%; background: #111; box-shadow: 0 0 0 2px var(--gold); }
+.sponsor b { display: block; font-weight: 900; font-size: 1.1rem; color: var(--gold-hi); }
+.sponsor small { font-size: 0.85rem; color: var(--muted); }
+.cheat a { display: inline-block; margin-top: 12px; padding: 12px 18px; background: var(--gold); color: #120a00; font-weight: 800; box-shadow: 4px 4px 0 #8a5600; }
+.cheat a:active { translate: 4px 4px; box-shadow: none; }
+
+/* ================= HIGH SCORES ================= */
+.hs { padding: 20px 14px; }
+/* איך נכנסים לטבלה: האתר והקוד, בולטים לפני הכול */
+.join {
+    display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 12px;
+    padding: 14px; margin-bottom: 14px;
+    background: #000; box-shadow: inset 0 0 0 3px var(--red);
+}
+.join img { grid-row: span 2; width: 58px; height: 58px; object-fit: contain; }
+.join b { font-weight: 900; font-size: 1.05rem; line-height: 1.25; }
+.join span { font-size: 0.9rem; color: var(--muted); }
+.join .join-code {
+    grid-column: 1 / -1; justify-self: center; margin-top: 8px;
+    padding: 12px 22px; background: var(--gold); color: #120a00;
+    font-family: var(--pixel); font-size: 1.6rem; letter-spacing: 0.08em;
+    box-shadow: 5px 5px 0 #8a5600;
+}
+.hs-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.hs-stats div { padding: 10px; text-align: center; background: rgba(0, 0, 0, 0.35); }
+.hs-stats .lbl { display: block; margin-bottom: 8px; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.hs-stats .v { display: block; font-family: var(--pixel); font-size: 0.95rem; color: var(--gold); direction: ltr; font-variant-numeric: tabular-nums; }
+.hs-stats .v.time { color: var(--amber); font-size: 0.68rem; white-space: nowrap; }
+.hs-table { width: 100%; border-collapse: collapse; direction: ltr; font-variant-numeric: tabular-nums; }
+.hs-table th { font-family: var(--pixel); font-weight: 400; font-size: 0.55rem; color: var(--leaf); text-align: left; padding: 6px 6px 10px; }
+.hs-table td { padding: 9px 6px; font-family: var(--pixel); font-size: 0.7rem; white-space: nowrap; }
+.hs-table td.n { font-family: var(--body); font-weight: 800; font-size: 0.95rem; max-width: 0; width: 44%; overflow: hidden; text-overflow: ellipsis; }
+.hs-table td:last-child, .hs-table th:last-child { text-align: right; }
+.hs-table tr:nth-child(1) td { color: var(--gold); font-size: 0.8rem; }
+.hs-table tr:nth-child(1) td.n { font-size: 1.1rem; }
+.hs-table tr:nth-child(2) td { color: var(--amber); }
+.hs-table tr:nth-child(3) td { color: #ff5a3c; }
+.hs-table tr:nth-child(n+4) td { color: var(--ivory); }
+.age {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    padding: 10px 12px; background: var(--red); color: #fff;
+    font-weight: 900; font-size: 1rem; line-height: 1.3;
+}
+.age-badge {
+    flex-shrink: 0; display: grid; place-items: center; width: 54px; height: 54px;
+    background: #fff; color: var(--red);
+    font-family: var(--pixel); font-size: 0.95rem;
+}
+
+/* ================= כתוביות סיום: התומכים ================= */
+.credits-box { padding: 8px 18px 24px; }
+.credits-roll { display: grid; gap: 8px 48px; text-align: center; }
+.credits-roll .col { min-width: 0; }
+.credits-roll .thanks { grid-column: 1 / -1; margin-top: 10px; font-family: var(--pixel); font-size: 0.75rem; color: var(--gold); }
+.credits-roll h3 { margin: 22px 0 10px; font-family: var(--pixel); font-weight: 400; color: var(--leaf); font-size: 0.75rem; line-height: 1.6; }
+.credits-roll p { direction: ltr; display: flex; align-items: baseline; gap: 8px; max-width: 520px; margin: 0 auto; padding: 7px 0; }
+.credits-roll .rk { flex-shrink: 0; width: 3.6em; text-align: left; font-family: var(--pixel); font-size: 0.65rem; color: var(--ivory); }
+.credits-roll .rk.r1 { color: var(--gold); }
+@media (max-width: 520px) { .credits-roll .q small { display: none; } .credits-roll .rk { width: 3.5em; } }
+.credits-roll .rk.r2 { color: var(--amber); }
+.credits-roll .rk.r3 { color: #ff5a3c; }
+.credits-roll .n { direction: ltr; max-width: 72%; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.credits-roll .dots { flex: 1; min-width: 6px; border-bottom: 3px dotted rgba(255, 204, 51, 0.3); translate: 0 -5px; }
+.credits-roll .q { font-family: var(--pixel); font-size: 0.7rem; color: var(--gold); direction: ltr; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.credits-roll .q small { font-size: 0.55rem; color: var(--muted); }
+.credits-roll p.first .n { font-size: 1.1rem; color: var(--gold-hi); }
+.credits-roll p.first .q { font-size: 0.85rem; }
+.credits-roll p.star { justify-content: center; font-weight: 900; font-size: 1.3rem; color: var(--gold-hi); }
+.switch { display: flex; justify-content: center; gap: 10px; margin-bottom: 18px; }
+.switch button { padding: 10px 14px; font-family: var(--pixel); font-size: 0.7rem; color: var(--muted); box-shadow: inset 0 0 0 2px var(--muted); }
+.switch button[aria-pressed="true"] { color: #120a00; background: var(--gold); box-shadow: none; }
+
+footer { padding: 30px 14px; text-align: center; font-size: 0.75rem; color: var(--muted); }
+
+/* ================= HUD תחתון: הנמר רץ לאורך השלב ================= */
+.hud {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+    height: calc(var(--hud-h) + env(safe-area-inset-bottom));
+    padding: 0 12px env(safe-area-inset-bottom);
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
+    background: #000;
+    border-top: 4px solid transparent;
+    border-image: linear-gradient(90deg, var(--red), var(--amber), var(--gold)) 1;
+    font-family: var(--pixel);
+    direction: ltr;
+}
+.hud .lbl { margin-bottom: 5px; font-size: 0.5rem; color: var(--leaf); line-height: 1; }
+.hud .val { font-size: 0.75rem; color: var(--gold); line-height: 1; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: 34px; }
+.track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 3px dashed rgba(255, 204, 51, 0.35); }
+.coin {
+    position: absolute; top: 50%; width: 14px; height: 14px; translate: -50% -50%;
+    background: var(--gold); box-shadow: inset -3px -3px 0 var(--amber), 0 0 0 2px #000;
+    transition: scale 0.2s steps(3), opacity 0.2s;
+}
+.coin.got { scale: 0; opacity: 0; }
+.runner { position: absolute; top: 50%; width: 38px; translate: -50% -50%; will-change: left; }
+.runner img { width: 100%; height: auto; display: block; image-rendering: pixelated; }
+.runner.flash img { animation: bob 0.2s steps(2) 3; }
+@media (min-width: 820px) {
+    .levels { grid-template-columns: 1fr 1fr; }
+    .level.boss { grid-column: 1 / -1; }
+    .credits-roll.two { grid-template-columns: 1fr 1fr; }
+}
+/* דסקטופ: העמוד נפרש לכל הרוחב, כל אזור בפריסה משלו */
+@media (min-width: 1100px) {
+    .wrap { width: min(1280px, 100% - 80px); }
+    .stage { padding: 90px 0 50px; }
+    .stage-head { margin-bottom: 40px; }
+
+    /* ערוצים: Kick כ"באנר" רחב, ואחריו חמישה קרטריג'ים בשורה אחת */
+    .levels { grid-template-columns: repeat(5, 1fr); gap: 22px; }
+    .level.boss { grid-column: 1 / -1; grid-template-columns: 96px 1fr auto; padding: 26px 34px; }
+    .level.boss .ic { width: 96px; height: 96px; }
+    .level.boss .ic img { width: 76px; height: 76px; }
+    .level.boss b { font-size: 40px; letter-spacing: 0.16em; margin-bottom: 14px; }
+    .level.boss small { font-size: 1.15rem; }
+    .level.boss .go { font-size: 1.1rem; }
+    .level:not(.boss) { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 28px 14px 22px; gap: 16px; }
+    .level:not(.boss) .ic { width: 84px; height: 84px; }
+    .level:not(.boss) .ic img { width: 60px; height: 60px; }
+    .level:not(.boss) b { text-align: center; }
+    .level:hover { translate: 0 -6px; }
+
+    /* חסויות: שלושה טורים - מי נותן חסות / הקוד / לקנייה */
+    .cheat {
+        display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px 48px;
+        padding: 36px 48px; text-align: right;
+    }
+    .cheat .sponsor { grid-column: 1; grid-row: 1; margin: 0; justify-self: start; }
+    .cheat > p { grid-column: 1; grid-row: 2; font-size: 1.15rem; }
+    .cheat-input { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+    .cheat-input span { width: 76px; height: 92px; font-size: 2.6rem; }
+    .cheat-ok { grid-column: 3; grid-row: 1; text-align: left; font-size: 1.35rem; }
+    .cheat a { grid-column: 3; grid-row: 2; justify-self: end; margin: 0; padding: 16px 26px; font-size: 1.1rem; }
+
+    /* לידרבורד: מימין איך נכנסים, משמאל הטבלה */
+    .hs { display: grid; grid-template-columns: minmax(340px, 420px) 1fr; grid-template-rows: auto auto 1fr; gap: 16px 40px; padding: 30px; align-items: start; }
+    .hs .age { grid-column: 1; grid-row: 1; margin: 0; }
+    .hs .join { grid-column: 1; grid-row: 2; margin: 0; }
+    .hs .hs-stats { grid-column: 1; grid-row: 3; margin: 0; }
+    .hs-table { grid-column: 2; grid-row: 1 / span 3; }
+    .hs-table th { font-size: 0.7rem; }
+    .hs-table td { padding: 14px 10px; font-size: 0.85rem; }
+    .hs-table td.n { font-size: 1.1rem; }
+    .hs-table tr:nth-child(1) td { font-size: 1rem; }
+    .hs-table tr:nth-child(1) td.n { font-size: 1.35rem; }
+    .hs-table tbody tr { border-bottom: 2px dashed rgba(255, 204, 51, 0.12); }
+    .hs-stats .v.time { font-size: 0.85rem; }
+
+    /* קרדיטים: שני טורים רחבים */
+    .credits-box { padding: 16px 48px 32px; }
+    .credits-roll { gap: 8px 90px; }
+    .credits-roll p { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ================= רקע: שקיעת רטרו חיה ================= */
+.title-screen { position: relative; overflow: hidden; isolation: isolate; }
+.title-screen > *:not(.bg) { position: relative; z-index: 3; }
+.bg { position: absolute; pointer-events: none; }
+/* השמש: הילה פועמת, פסים שזזים למטה, ושוקעת כשגוללים */
+.sun-wrap { z-index: 0; left: 50%; top: 12%; width: min(430px, 94vw); aspect-ratio: 1; translate: -50% 0; will-change: transform; }
+.sun-glow {
+    position: absolute; inset: -18%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 150, 0, 0.5), rgba(232, 54, 30, 0.18) 45%, transparent 68%);
+    animation: glow 3.5s ease-in-out infinite alternate;
+}
+@keyframes glow { from { opacity: 0.55; transform: scale(0.94); } to { opacity: 1; transform: scale(1.06); } }
+.sun {
+    position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+    background: linear-gradient(180deg, #ffe680 0%, #ffcc33 26%, #ff9900 56%, #e8361e 88%);
+}
+/* הפסים החתוכים בחצי התחתון של השמש - זזים למטה בלולאה */
+.sun-cuts {
+    position: absolute; left: 0; right: 0; top: 50%; height: 50%; overflow: hidden;
+    -webkit-mask: linear-gradient(transparent, #000 15%); mask: linear-gradient(transparent, #000 15%);
+}
+.sun-cuts::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -40px; height: calc(100% + 40px);
+    background: repeating-linear-gradient(180deg, transparent 0 28px, var(--screen) 28px 40px);
+    animation: cuts 2.4s linear infinite;
+}
+@keyframes cuts { to { transform: translateY(40px); } }
+/* כוכבים קטנים בשמיים - אלמנט אחד עם הרבה צללים */
+.sky-stars { z-index: 0; left: 0; top: 0; width: 2px; height: 2px; background: transparent; animation: twinkle 3.2s steps(2) infinite; }
+.sky-stars.b { animation-delay: -1.6s; }
+/* עננים בפיקסלים שנודדים לאט */
+.cloud { z-index: 0; left: 0; height: auto; shape-rendering: crispEdges; opacity: 0.85; animation: cloud linear infinite; will-change: transform; }
+@keyframes cloud { from { transform: translateX(-30vw); } to { transform: translateX(115vw); } }
+/* ציפורים קטנות שחולפות מול השמש */
+.birds { z-index: 1; left: 0; top: 26%; width: 46px; shape-rendering: crispEdges; animation: birds 22s linear infinite; }
+@keyframes birds { 0% { transform: translate(110vw, 0); } 100% { transform: translate(-20vw, -60px); } }
+.birds rect { animation: flap 0.5s steps(1) infinite; }
+.birds .up { animation-delay: -0.25s; }
+@keyframes flap { 50% { opacity: 0; } }
+/* הרים בפיקסלים על קו האופק */
+.mountains { z-index: 1; left: 0; width: 100%; height: 110px; shape-rendering: crispEdges; }
+/* רצפת רשת שנעה לעבר הצופה */
+.floor {
+    z-index: 2; left: -50%; right: -50%; bottom: 0; height: 36%; overflow: hidden;
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 106, 43, 0.6) 0 2px, transparent 2px 60px),
+        linear-gradient(180deg, #2a0805, #140604);
+    transform: perspective(300px) rotateX(58deg); transform-origin: bottom;
+    border-top: 3px solid #ff6a2b; box-shadow: 0 -6px 30px rgba(255, 106, 43, 0.5);
+}
+.floor::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -34px; height: calc(100% + 34px);
+    background: repeating-linear-gradient(180deg, rgba(232, 54, 30, 0.75) 0 3px, transparent 3px 34px);
+    -webkit-mask: linear-gradient(180deg, transparent 0, transparent 34px, #000 45%);
+    mask: linear-gradient(180deg, transparent 0, transparent 34px, #000 45%);
+    will-change: transform; backface-visibility: hidden;
+    animation: floor 1.1s linear infinite;
+}
+@keyframes floor { to { transform: translateY(34px); } }
+/* ניצוצות שעולים מהאופק */
+.spark { z-index: 2; bottom: 34%; width: 4px; height: 4px; background: var(--amber); box-shadow: 0 0 6px var(--amber); opacity: 0; animation: spark linear infinite; }
+.spark:nth-of-type(3n) { background: var(--gold-hi); box-shadow: 0 0 6px var(--gold-hi); }
+.spark:nth-of-type(3n+1) { background: var(--red); box-shadow: 0 0 6px var(--red); width: 3px; height: 3px; }
+@keyframes spark { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx, 20px), -55vh); } }
+/* כוכבים נופלים בשמיים */
+.shoot {
+    z-index: 1; width: 90px; height: 2px; rotate: -24deg; opacity: 0;
+    background: linear-gradient(90deg, #fff, var(--gold-hi) 30%, transparent);
+    animation: shoot 9s ease-in infinite;
+}
+@keyframes shoot { 0%, 78% { opacity: 0; transform: translateX(0); } 80% { opacity: 1; } 92%, 100% { opacity: 0; transform: translateX(-420px); } }
+
+/* בהמשך העמוד: רשת שזזה לאט + כוכבי פיקסל מהבהבים */
+body::before {
+    content: ""; position: fixed; left: 0; right: 0; top: -48px; bottom: 0; z-index: 0; pointer-events: none;
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 106, 43, 0.07) 0 1px, transparent 1px 48px),
+        repeating-linear-gradient(180deg, rgba(255, 106, 43, 0.07) 0 1px, transparent 1px 48px);
+    animation: drift 7s linear infinite;
+}
+@keyframes drift { to { transform: translateY(48px); } }
+main, footer { position: relative; z-index: 1; }
+.star { position: absolute; z-index: 0; width: 4px; height: 4px; pointer-events: none; opacity: 0.7; --c: var(--gold-hi);
+    background: var(--c); box-shadow: 4px 0 0 var(--c), -4px 0 0 var(--c), 0 4px 0 var(--c), 0 -4px 0 var(--c);
+    animation: twinkle 2.6s steps(2) infinite; }
+.star.o { --c: var(--amber); }
+.star.r { --c: var(--red); }
+@keyframes twinkle { 50% { opacity: 0.12; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .sun-glow, .sun-cuts::before, .floor::before, .star, body::before { animation: none !important; }
+    .spark, .shoot, .birds { display: none; }
+}
+
+/* ================= רקע לכל אזור: "עולם" אחר בכל שלב ================= */
+.stage { position: relative; isolation: isolate; }
+.scene {
+    position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw;
+    overflow: hidden; pointer-events: none;
+    -webkit-mask: linear-gradient(180deg, transparent, #000 110px, #000 calc(100% - 110px), transparent);
+    mask: linear-gradient(180deg, transparent, #000 110px, #000 calc(100% - 110px), transparent);
+}
+.scene > * { position: absolute; }
+.scene:not(.play) *, .scene:not(.play) *::before { animation-play-state: paused !important; }
+.scene svg { shape-rendering: crispEdges; }
+
+/* עולם 1 - ערוצים: עיר בדמדומים, חלונות נדלקים ונכבים */
+.scene-city { background: linear-gradient(180deg, #160510 0%, #2e0a1c 45%, #5a1420 80%, #7a2418 100%); }
+.scene-city .city { left: 0; bottom: 0; width: 100%; height: 230px; }
+.scene-city .w { animation: win 6s steps(1) infinite; }
+@keyframes win { 0%, 70% { opacity: 1; } 71%, 100% { opacity: 0.15; } }
+.scene-city .moon { top: 90px; left: 8%; width: 72px; height: 72px; background: #ffe9a8; box-shadow: 0 0 40px 8px rgba(255, 222, 106, 0.35); border-radius: 50%;
+    -webkit-mask: radial-gradient(circle at 70% 35%, transparent 28px, #000 29px); mask: radial-gradient(circle at 70% 35%, transparent 28px, #000 29px); }
+
+/* עולם 2 - חסויות: פנסים תלויים שמתנדנדים וניצוצות זהב */
+.scene-lanterns {
+    background: linear-gradient(180deg, transparent 0, #1c0614 120px, #3a0c1c 55%, #4a1218 100%);
+    -webkit-mask: linear-gradient(180deg, #000 calc(100% - 110px), transparent); mask: linear-gradient(180deg, #000 calc(100% - 110px), transparent);
+}
+.scene-lanterns .rope { top: 2px; left: 0; width: 100%; height: 26px; }
+.scene-lanterns .lantern { width: 22px; transform-origin: 50% 0; animation: swing 3.2s ease-in-out infinite alternate; }
+.scene-lanterns .lantern::after { content: ""; position: absolute; left: -20px; right: -20px; top: 10px; height: 60px; border-radius: 50%; background: radial-gradient(rgba(255, 150, 0, 0.45), transparent 70%); }
+@keyframes swing { from { rotate: -6deg; } to { rotate: 6deg; } }
+.scene-lanterns .glint { width: 4px; height: 4px; background: var(--gold-hi); box-shadow: 0 0 6px var(--gold-hi); animation: glint 6s linear infinite; }
+@keyframes glint { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-180px); } }
+
+/* עולם 3 - לידרבורד: גשם מטבעות זהב */
+.scene-coins { background: linear-gradient(180deg, #1a0508 0%, #3a0a0c 50%, #2a0708 100%); }
+.scene-coins .coin { width: 22px; height: 22px; animation: fall linear infinite; }
+.scene-coins .coin svg { width: 100%; height: 100%; animation: spin 1.2s steps(4) infinite; }
+@keyframes fall { from { transform: translateY(-260px); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } to { transform: translateY(260px); opacity: 0; } }
+@keyframes spin { 50% { transform: scaleX(0.25); } }
+.scene-coins .spot { top: 30%; width: 50vw; height: 70%; background: radial-gradient(closest-side, rgba(255, 204, 51, 0.16), transparent); }
+
+/* עולם 4 - תומכים: זיקוקים בשמי הלילה */
+.scene-fireworks { background: linear-gradient(180deg, #0c0416 0%, #200a26 55%, #2a0a1c 100%); }
+.scene-fireworks .burst { width: 4px; height: 4px; animation: burst 3.2s ease-out infinite; }
+@keyframes burst { 0% { transform: scale(0.1); opacity: 0; } 8% { opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+.scene-fireworks .tiny { left: 0; top: 0; width: 2px; height: 2px; animation: twinkle 3s steps(2) infinite; }
+</style>
 </head>
 <body>
 
-    <div class="intro-splash" id="introSplash" aria-hidden="true">
-        <video
-            class="intro-video"
-            id="introVideo"
-            src="assets/media/intro.mp4?v=10.22-leaderboard-auto-rollover"
-            muted
-            playsinline
-            webkit-playsinline="true"
-            preload="auto"
-        ></video>
-    </div>
+<header class="topnav">
+    <a class="home" href="#start" aria-label="לתחילת העמוד"><img src="assets/images/tiger-pixel.png" alt=""></a>
+    <nav aria-label="ניווט באתר">
+        <a href="#levels" data-nav="levels">ערוצים</a>
+        <a href="#cheat" data-nav="cheat">חסויות הערוץ</a>
+        <a href="#scores" data-nav="scores">לידרבורד</a>
+        <a href="#credits" data-nav="credits">תומכים</a>
+    </nav>
+</header>
 
-    <canvas id="particles-bg"></canvas>
-    <div class="glow-orb glow-orb-1"></div>
-    <div class="glow-orb glow-orb-2"></div>
-    <div class="bg-lion-mark" aria-hidden="true"></div>
-    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<main>
+    <section class="title-screen" id="start">
+        <img class="hero-tiger" src="assets/images/tiger-pixel.png" alt="הנמר של PedroFederer" width="300" height="300">
+        <h1 class="game-title px">PEDRO<br>FEDERER</h1>
+        <a class="press-start" href="#levels">PRESS START</a>
+    </section>
 
-    <div class="page-layout">
+    <section class="stage wrap" id="levels" data-coin="0">
+        <div class="stage-head"><small>WORLD 1</small><h2>בחר שלב</h2></div>
+        <div class="levels" id="levelList"></div>
+    </section>
 
-        <div class="container">
-            <header>
-                <a href="https://kick.com/pedrofederer" target="_blank" rel="noopener" class="profile-link" aria-label="צפו ב-PedroFederer בשידור חי ב-Kick">
-                    <img src="assets/images/profile.jpg" alt="PedroFederer" class="profile-img">
-                </a>
-                <h1>PedroFederer</h1>
-                <p class="subtitle">OFFICIAL HUB</p>
-            </header>
-
-            <nav class="tabs-nav">
-                <button class="tab-btn" data-tab="donators" type="button">DONATORS</button>
-                <span class="nav-separator" aria-hidden="true">|</span>
-                <button class="tab-btn active" data-tab="home" type="button">HOME</button>
-                <span class="nav-separator" aria-hidden="true">|</span>
-                <button class="tab-btn" data-tab="codes" type="button">LEADERBOARD</button>
-            </nav>
-
-            <main class="links-container">
-
-                <section class="tab-panel active" id="tab-home">
-
-                    <a href="https://www.youtube.com/@PedroFederer" class="link-btn" target="_blank" rel="noopener">
-                        <span class="icon">
-                            <img src="assets/images/Youtube_logo.png" alt="YouTube" class="original-logo">
-                        </span>
-                        <div class="btn-text">
-                            <span class="main-text">לשידורים ב-YouTube</span>
-                        </div>
-                        <div class="badge-slot"></div>
-                    </a>
-
-                    <a href="https://kick.com/pedrofederer" class="link-btn kick" target="_blank" rel="noopener">
-                        <span class="icon">
-                            <img src="assets/images/Kick_logo.png" alt="Kick" class="original-logo">
-                        </span>
-                        <div class="btn-text">
-                            <span class="main-text">לשידורים ב-Kick</span>
-                        </div>
-                        <div class="badge-slot">
-                            <span class="live-pill offline" id="kickLivePill">
-                                <span class="dot"></span>
-                                <span class="live-text">Watch Live</span>
-                            </span>
-                        </div>
-                    </a>
-
-                    <a href="https://discord.com/invite/E6NmAAdjzJ" class="link-btn" target="_blank" rel="noopener">
-                        <span class="icon">
-                            <img src="assets/images/Discord_logo.png" alt="Discord" class="original-logo">
-                        </span>
-                        <div class="btn-text">
-                            <span class="main-text">שרת הדיסקורד</span>
-                        </div>
-                        <div class="badge-slot"></div>
-                    </a>
-
-                    <a href="https://www.reddit.com/r/theshordybacks/" class="link-btn reddit" target="_blank" rel="noopener">
-                        <span class="icon">
-                            <img src="assets/images/Reddit_logo.png" alt="Reddit" class="original-logo">
-                        </span>
-                        <div class="btn-text">
-                            <span class="main-text">Reddit</span>
-                        </div>
-                        <div class="badge-slot"></div>
-                    </a>
-
-                    <a href="https://www.tiktok.com/@nick.seff" class="link-btn" target="_blank" rel="noopener">
-                        <span class="icon">
-                            <img src="assets/images/tiktok_logo.png" alt="TikTok" class="original-logo">
-                        </span>
-                        <div class="btn-text">
-                            <span class="main-text">Tiktok</span>
-                        </div>
-                        <div class="badge-slot"></div>
-                    </a>
-
-                    <a href="https://www.instagram.com/nick.seff/" class="link-btn" target="_blank" rel="noopener">
-                        <span class="icon">
-                            <img src="assets/images/instagram_logo.png" alt="Instagram" class="original-logo">
-                        </span>
-                        <div class="btn-text">
-                            <span class="main-text">Instagram</span>
-                        </div>
-                        <div class="badge-slot"></div>
-                    </a>
-
-                    <a href="https://discord.com/invite/g49uJY7Mem" class="link-btn discord-frag" target="_blank" rel="noopener">
-                        <span class="icon">
-                            <img src="assets/images/Discord_logo.png" alt="Discord" class="original-logo">
-                        </span>
-                        <div class="btn-text">
-                            <span class="main-text">דיסקורד בשמים</span>
-                        </div>
-                        <div class="badge-slot"></div>
-                    </a>
-
-                    <a href="https://kolboyehuda.co.il/" class="link-btn shop-black" target="_blank" rel="noopener">
-                        <span class="icon">
-                            <img src="assets/images/ky_logo.png" alt="כלבו יהודה" class="original-logo">
-                        </span>
-                        <div class="btn-text">
-                            <span class="main-text">כלבו יהודה</span>
-                        </div>
-                        <div class="badge-slot">
-                            <span class="sub-text">קוד PF17 ל17% הנחה</span>
-                        </div>
-                    </a>
-
-                    <a href="https://www.kaycollectorz.com/he" class="link-btn kai" target="_blank" rel="noopener">
-                        <span class="icon">
-                            <img src="assets/images/PFKAY.png" alt="קאי קולקטורס" class="original-logo">
-                        </span>
-                        <div class="btn-text">
-                            <span class="main-text">קאי קולקטורז</span>
-                        </div>
-                        <div class="badge-slot">
-                            <span class="sub-text">קוד PFKAY ל5% הנחה</span>
-                        </div>
-                    </a>
-
-                </section>
-
-                <section class="tab-panel" id="tab-donators">
-
-                    <!-- עוטף את הטבלאות ופס הניווט+טיימר התחתון ביחידה חזותית אחת מאוחדת -->
-                    <div class="donators-panel">
-
-                        <!-- פס ניווט+טיימר, ממורכז מעל זוג הטבלאות, מיד מתחת לתפריט הטאבים הראשי
-                             (LEADERBOARD/HOME/DONATORS) - מחליף לגמרי את המתג העליון הישן (כולל קו
-                             ההתקדמות שלו). לחיצה על כל צד עוברת ישירות לתצוגה שלו; הספירה לאחור
-                             המרכזית (10 עד 0) רצה תמיד כשטאב ה-DONATORS גלוי, ומאפסת את עצמה עם כל
-                             מעבר - ידני או אוטומטי (ר' #tab-donators ב-JS/CSS) -->
-                        <div class="donators-switch-bar" id="donatorsSwitchBar" role="tablist" aria-label="בחירת תצוגת גיפטרים" dir="ltr">
-                            <button type="button" class="donators-switch-side" data-mode="kicks" role="tab" aria-selected="false">
-                                <img src="assets/images/cash.png" alt="" class="donators-switch-icon" aria-hidden="true">
-                                <span class="donators-switch-label">TOP KICKS</span>
-                            </button>
-                            <span class="donators-switch-arrow" aria-hidden="true">&#8646;</span>
-                            <div class="donators-switch-center">
-                                <span class="donators-switch-caption">AUTO SWITCHING IN</span>
-                                <span class="donators-switch-countdown" id="donatorsSwitchCountdown">10</span>
-                            </div>
-                            <span class="donators-switch-arrow" aria-hidden="true">&#8646;</span>
-                            <button type="button" class="donators-switch-side active" data-mode="gifts" role="tab" aria-selected="true">
-                                <img src="assets/images/gift.png" alt="" class="donators-switch-icon" aria-hidden="true">
-                                <span class="donators-switch-label">GIFTED SUBS</span>
-                            </button>
-                        </div>
-
-                        <!-- בלור אחד משותף מאחורי שני כרטיסי הגיפטרים (ר' .donators-grid ב-CSS) - עקבי
-                             עם הדפוס שכבר קיים ב-#tab-home/.leaderboard-glass-group, במקום backdrop-filter
-                             נפרד לכל כרטיס -->
-                        <div class="donators-grid">
-
-                            <div class="donator-card">
-                                <h2 class="donator-card-title visually-hidden">
-                                    <svg class="donator-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                                        <path d="M3 18L5 7l3.5 5L12 6l3.5 6L19 7l2 11H3z"/>
-                                        <rect x="4" y="19" width="16" height="2" rx="1"/>
-                                    </svg>
-                                    All-Time Top Gifters
-                                </h2>
-                                <div class="donator-table-wrap donator-table-wrap-alltime">
-                                    <table class="donator-table" dir="ltr">
-                                        <thead>
-                                            <tr>
-                                                <th><span class="donators-header-label">RANK</span></th>
-                                                <th><span class="donators-header-label">USERNAME</span></th>
-                                                <th class="donators-unit-header"><span class="donators-header-label">SUBS</span></th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="donatorsAllTimeRows">
-                                            <tr><td colspan="3" class="loading-row">טוען נתונים...</td></tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-
-                            <div class="donator-card">
-                                <h2 class="donator-card-title visually-hidden">
-                                    <svg class="donator-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                                        <path d="M7 4h10v6c0 2.8-2.2 5-5 5s-5-2.2-5-5V4z"/>
-                                        <path d="M11 15h2v3h3v2H8v-2h3v-3z"/>
-                                        <path d="M5 5H3v2c0 1.7 1.3 3 3 3V8c-.6 0-1-.4-1-1V5z"/>
-                                        <path d="M19 5h2v2c0 1.7-1.3 3-3 3V8c.6 0 1-.4 1-1V5z"/>
-                                    </svg>
-                                    Weekly Top Gifters
-                                </h2>
-                                <div class="donator-table-wrap donator-table-wrap-weekly">
-                                    <table class="donator-table" dir="ltr">
-                                        <thead>
-                                            <tr>
-                                                <th><span class="donators-header-label">RANK</span></th>
-                                                <th><span class="donators-header-label">USERNAME</span></th>
-                                                <th class="donators-unit-header"><span class="donators-header-label">SUBS</span></th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="donatorsWeeklyRows">
-                                            <tr><td colspan="3" class="loading-row">טוען נתונים...</td></tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
-                <section class="tab-panel" id="tab-codes">
-
-                    <div class="leaderboard">
-
-                        <!-- עוטף את פאנלי הזכוכית (backdrop-filter:blur משותף - ר' .leaderboard-glass-group
-                             ב-CSS) בשתי קבוצות נפרדות (hero, ואז timer+table) במקום קבוצה רציפה אחת -
-                             כדי שהפודיום שביניהן יישאר לגמרי מחוץ לשכבת הטשטוש (ללא רקע כהה/blur מאחוריו,
-                             שוכב ישירות על רקע העמוד, בהתאם למוקאפ). ה-disclaimer נשאר מחוץ לעטיפה בכוונה -
-                             הוא לא היה פאנל זכוכית מטושטש מלכתחילה ולא אמור להיראות שונה עכשיו -->
-                        <div class="leaderboard-glass-group">
-                            <div class="csgoroll-hero" dir="ltr">
-                                <img src="assets/images/PF5.png" alt="" aria-hidden="true" class="csgoroll-hero-logo">
-                                <span class="csgoroll-hero-title"><span class="hero-amount" id="heroAmount">🪙 2,500</span> CODE <span class="hero-code" id="heroCode">PF5</span> LEADERBOARD</span>
-                                <img src="assets/images/Roll.png" alt="" aria-hidden="true" class="csgoroll-hero-roll">
-                            </div>
-                        </div>
-
-                        <div class="leaderboard-podium" id="leaderboardPodium" dir="ltr">
-                            <div class="podium-skeleton">טוען לידרבורד...</div>
-                        </div>
-
-                        <div class="leaderboard-glass-group">
-                            <div class="leaderboard-timer">
-                                <div class="timer-badge" dir="ltr">
-                                    <span class="timer-badge-text">Leaderboard Ends In</span>
-                                </div>
-                                <div class="timer-boxes" dir="ltr">
-                                    <div class="timer-box"><span id="cdDays">--</span><label>Days</label></div>
-                                    <span class="timer-sep">:</span>
-                                    <div class="timer-box"><span id="cdHours">--</span><label>Hours</label></div>
-                                    <span class="timer-sep">:</span>
-                                    <div class="timer-box"><span id="cdMinutes">--</span><label>Minutes</label></div>
-                                    <span class="timer-sep">:</span>
-                                    <div class="timer-box"><span id="cdSeconds">--</span><label>Seconds</label></div>
-                                </div>
-                                <div class="timer-date-badge" dir="ltr">
-                                    <span id="cdDate"></span>
-                                </div>
-                            </div>
-
-                            <div class="leaderboard-table-wrap">
-                                <table class="leaderboard-table" dir="ltr">
-                                    <thead>
-                                        <tr>
-                                            <th><span class="donators-header-label">RANK</span></th>
-                                            <th><span class="donators-header-label">USER</span></th>
-                                            <th><span class="donators-header-label">WAGERED</span></th>
-                                            <th><span class="donators-header-label">PRIZE</span></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="leaderboardRows">
-                                        <tr><td colspan="4" class="loading-row">טוען נתונים...</td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <p class="leaderboard-disclaimer">
-                            <span class="disclaimer-badge" aria-hidden="true"><span class="disclaimer-star">⭐</span></span>
-                            <span>Disclaimer: Please gamble responsibly (18+). We assume no responsibility for any financial losses or outcomes incurred on external gambling or promotional platforms linked on this site.</span>
-                        </p>
-
-                    </div>
-
-                </section>
-
-            </main>
-
-            <footer>
-                <p>© 2026 Created by M4OR</p>
-            </footer>
+    <section class="stage wrap" id="cheat" data-coin="1">
+        <div class="stage-head"><small>SPONSOR</small><h2>צ'יט קוד</h2></div>
+        <div class="cheat frame">
+            <div class="sponsor"><img src="assets/images/ky_logo.png" alt=""><span><b>בחסות כלבו יהודה</b></span></div>
+            <p>מזינים את הקוד בקופה באתר כלבו יהודה ונהנים מ-17% הנחה</p>
+            <div class="cheat-input" id="cheatInput" aria-label="PF17"><span></span><span></span><span></span><span></span></div>
+            <div class="cheat-ok" id="cheatOk" aria-live="polite"></div>
+            <a href="https://kolboyehuda.co.il/" target="_blank" rel="noopener">לקנייה באתר כלבו יהודה</a>
         </div>
+    </section>
 
-    </div>
-
-    <div id="promoModal" class="modal-overlay">
-        <div class="modal-content">
-            <span class="close-modal" id="closeModalBtn">&times;</span>
-            <img src="assets/images/promo.png" alt="מבצע מיוחד" class="promo-image">
+    <section class="stage wrap" id="scores" data-coin="2">
+        <div class="stage-head"><small>CSGOROLL LEADERBOARD</small><h2 class="en">HIGH SCORES</h2></div>
+        <div class="hs frame">
+            <div class="age"><span class="age-badge">18+</span><span>למבוגרים מגיל 18 ומעלה בלבד. שחקו באחריות.</span></div>
+            <div class="join">
+                <img src="assets/images/Roll.png" alt="CSGORoll">
+                <b>הלידרבורד החודשי של CSGORoll</b>
+                <span>נרשמים ומשחקים ב-CSGORoll עם הקוד:</span>
+                <span class="join-code" id="lbCode">PF5</span>
+            </div>
+            <div class="hs-stats">
+                <div><span class="lbl">פרסים החודש</span><span class="v">🪙 <span id="lbReward">2,500</span></span></div>
+                <div><span class="lbl">מתאפס בעוד</span><span class="v time" id="time">--d --:--:--</span></div>
+            </div>
+            <table class="hs-table">
+                <thead><tr><th>RNK</th><th>NAME</th><th>WAGER</th><th>PRIZE</th></tr></thead>
+                <tbody id="hsRows"><tr><td colspan="4">LOADING...</td></tr></tbody>
+            </table>
         </div>
-    </div>
+    </section>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const modal = document.getElementById("promoModal");
-            const closeBtn = document.getElementById("closeModalBtn");
-            const pageLayout = document.querySelector(".page-layout");
+    <section class="stage wrap" id="credits" data-coin="3">
+        <div class="stage-head"><small>THANK YOU</small><h2>קרדיטים</h2></div>
+        <div class="switch" role="group" aria-label="טווח זמן">
+            <button type="button" data-range="lifetime" aria-pressed="true">ALL TIME</button>
+            <button type="button" data-range="weekly" aria-pressed="false">THIS WEEK</button>
+        </div>
+        <div class="credits-box frame" aria-label="רשימת התומכים">
+            <div class="credits-roll" id="roll"></div>
+        </div>
+    </section>
+</main>
 
-            // סדר פעולות קשיח:
-            // 1) תוכן האתר הראשי מוסתר כברירת מחדל דרך CSS עד כאן, ושכבת הפתיחה (introSplash)
-            //    משמשת כ"מסך טעינה" נקי שנשאר על המסך לאורך כל השלב הבא.
-            // 2) מריצים את רצף האינטרו במלואו (או עד שהוא נכשל בבטחה - ר' script.js) *וגם* מחכים
-            //    שכל התמונות הקריטיות (רקעים, לוגואים, באנר הפופ-אפ) ייטענו בפועל - בו-זמנית.
-            // 3) רק אחרי ששניהם הסתיימו - שכבת הפתיחה דועכת ומוסרת, תוכן האתר נחשף בהדרגה,
-            //    ורק אז מפעילים את הפופ-אפ הפרסומי. כך לעולם אין הבזק של רקע לא טעון בין השלבים.
-            const INTRO_FADE_MS = 400; // תואם למשך ה-transition של .intro-splash ב-CSS (מהיר יותר)
+<footer dir="ltr">© 2026 Created by M4OR</footer>
 
-            Promise.all([
-                window.playIntroSplash(),
-                window.waitForPageReady()
-            ]).then(() => {
-                const introEl = document.getElementById("introSplash");
-                if (introEl) {
-                    introEl.classList.add("intro-hidden");
-                    setTimeout(() => introEl.remove(), INTRO_FADE_MS);
-                }
-                if (pageLayout) {
-                    pageLayout.classList.add("site-ready");
-                }
-                // נפתח מיידית - בלי השהיה מלאכותית אחרי שהאינטרו כבר הסתיים
-                modal.classList.add("show");
-            });
+<nav class="hud" aria-label="התקדמות בשלב">
+    <div><div class="lbl">COINS</div><div class="val"><span id="coins">0</span>/4</div></div>
+    <div class="track" id="track"><div class="runner" id="runner"></div></div>
+    <div><div class="lbl">LIVES</div><div class="val">♥♥♥</div></div>
+</nav>
 
-            // סגירה בלחיצה על ה-X
-            closeBtn.addEventListener("click", function() {
-                modal.classList.remove("show");
-            });
+<script src="site-data.js?v=13.0-tiger-arcade"></script>
+<script>
+(function () {
+    "use strict";
+    const { LINKS, fmt, esc, img } = PF;
 
-            // סגירה בלחיצה מחוץ לתמונה (על הרקע הכהה)
-            modal.addEventListener("click", function(event) {
-                if (event.target === modal) {
-                    modal.classList.remove("show");
-                }
-            });
+    /* ---------- הנמר בפיקסלים (16x16), שני פריימים ---------- */
+    const runner = document.getElementById("runner");
+    runner.innerHTML = '<img src="assets/images/tiger-pixel.png" alt="">';
 
-            // === fetch עם timeout מובנה - קריאות רשת חיצוניות (CORS, שרתים איטיים/תקועים וכו')
-            // לעולם לא יכולות להישאר תלויות ללא הגבלת זמן ולהשפיע על שאר האתר ===
-            function fetchWithTimeout(url, options, timeoutMs) {
-                const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), timeoutMs || 6000);
-                return fetch(url, Object.assign({}, options, { signal: controller.signal }))
-                    .finally(() => clearTimeout(timer));
+    /* ---------- בחירת שלב ---------- */
+    document.getElementById("levelList").innerHTML = LINKS.map((l, i) => `
+        <a class="level frame${l.id === "kick" ? " boss" : ""}" href="${l.url}" target="_blank" rel="noopener">
+            <span class="ic"><img src="${img(l.img)}" alt=""></span>
+            <span><b>${l.name}</b><small>${esc(l.handle)}</small></span>
+            <span class="go">GO</span>
+        </a>`).join("");
+
+    /* ---------- צ'יט: האותיות "מוקלדות" כשהאזור נכנס למסך ---------- */
+    PF.onVisible(document.getElementById("cheatInput"), () => {
+        const slots = document.querySelectorAll("#cheatInput span");
+        [..."PF17"].forEach((ch, i) => setTimeout(() => {
+            slots[i].textContent = ch;
+            if (i === 3) document.getElementById("cheatOk").textContent = "הקוד הופעל: 17% הנחה על הבשמים";
+        }, PF.reducedMotion ? 0 : 260 * (i + 1)));
+    }, { threshold: 0.6 });
+
+    /* ---------- HIGH SCORES ---------- */
+    PF.watchLeaderboard(d => {
+        document.getElementById("lbReward").textContent = fmt(d.reward);
+        document.getElementById("lbCode").textContent = d.code;
+        const ord = ["1ST", "2ND", "3RD", "4TH", "5TH", "6TH", "7TH", "8TH"];
+        document.getElementById("hsRows").innerHTML = d.players.map((p, i) =>
+            `<tr><td>${ord[i]}</td><td class="n">${esc(p.name)}</td><td>${fmt(p.wagered)}</td><td>${fmt(p.prize)}</td></tr>`).join("");
+    });
+    const timeEl = document.getElementById("time");
+    PF.countdown(t => timeEl.textContent = `${t.d}d ${t.h}:${t.m}:${t.s}`);
+
+    /* ---------- קרדיטים ---------- */
+    let donors = null, range = "lifetime";
+    function renderCredits() {
+        const k = (donors && donors.kicks[range]) || [];
+        const g = donors && donors.gifts ? donors.gifts[range] || [] : [];
+        const ORD = ["1ST", "2ND", "3RD", "4TH", "5TH", "6TH", "7TH", "8TH", "9TH", "10TH"];
+        const line = (x, i, unit) => `<p${i === 0 ? ' class="first"' : ""}><span class="rk r${i + 1}">${ORD[i]}</span><span class="n">${esc(x.username)}</span><i class="dots"></i><span class="q">${fmt(x.quantity)} <small>${unit}</small></span></p>`;
+        document.getElementById("roll").innerHTML =
+            `<div class="col"><h3>TOP KICKS</h3>${k.slice(0, 10).map((x, i) => line(x, i, "KICKS")).join("")}</div>` +
+            (g.length ? `<div class="col"><h3>GIFTED SUBS</h3>${g.slice(0, 10).map((x, i) => line(x, i, "SUBS")).join("")}</div>` : "") +
+            `<p class="thanks">THANKS FOR PLAYING</p>`;
+        document.getElementById("roll").classList.toggle("two", g.length > 0);
+    }
+    PF.watchDonors(d => { donors = d; renderCredits(); });
+    document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => {
+        document.querySelectorAll(".switch button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+        range = b.dataset.range; renderCredits();
+    }));
+
+    /* ---------- HUD: הנמר רץ לפי הגלילה ואוסף מטבעות ---------- */
+    const track = document.getElementById("track");
+    const stages = [...document.querySelectorAll("[data-coin]")];
+    const coins = stages.map(() => { const c = document.createElement("span"); c.className = "coin"; track.appendChild(c); return c; });
+    const coinsEl = document.getElementById("coins");
+    let got = 0, ticking = false;
+    function update() {
+        ticking = false;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        const prog = max > 0 ? Math.min(1, scrollY / (max - 2)) : 0;
+        /* RTL: הנמר מתחיל בקצה הימני ומגיע בדיוק לקצה השמאלי בסוף העמוד */
+        const tw = track.clientWidth, half = runner.offsetWidth / 2;
+        const pos = f => (half + (1 - f) * (tw - half * 2)) + "px";
+        runner.style.left = pos(prog);
+        stages.forEach((s, i) => {
+            const sp = Math.min(1, Math.max(0, (s.offsetTop - innerHeight * 0.5) / max));
+            coins[i].style.left = pos(sp);
+            if (prog >= sp && !coins[i].classList.contains("got")) {
+                coins[i].classList.add("got"); got++; coinsEl.textContent = got;
+                runner.classList.remove("flash"); void runner.offsetWidth; runner.classList.add("flash");
             }
-
-            // === ניווט בטאבים ===
-            const tabBtns = document.querySelectorAll(".tab-btn");
-            const tabPanels = document.querySelectorAll(".tab-panel");
-
-            tabBtns.forEach(function(btn) {
-                btn.addEventListener("click", function() {
-                    tabBtns.forEach(b => b.classList.remove("active"));
-                    tabPanels.forEach(p => p.classList.remove("active"));
-
-                    btn.classList.add("active");
-                    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-
-                    // מחזור הרוטציה האוטומטית/קו הטיימר מתחיל כאן - לא ב-load הדף - כי הוא
-                    // תלוי במידות/צביעה אמיתיות של אלמנטים בתוך הטאב, שמחזירות 0/לא-נכון כל
-                    // עוד הטאב display:none (זו התנהגות דפדפן תקנית לכל אלמנט בתוך הורה מוסתר).
-                    // ככה אנימציית קו ההתקדמות תמיד מתחילה נקייה בדיוק כשהטאב נהיה גלוי בפועל
-                    if (btn.dataset.tab === "donators") {
-                        if (typeof startDonatorsAutoRotateCycle === "function") {
-                            startDonatorsAutoRotateCycle();
-                        }
-                    }
-                });
-            });
-
-            // === בדיקת סטטוס שידור חי ב-Kick ===
-            const kickPill = document.getElementById("kickLivePill");
-            if (kickPill) {
-                fetchWithTimeout("https://kick.com/api/v2/channels/pedrofederer", { headers: { "Accept": "application/json" } }, 6000)
-                    .then(res => {
-                        if (!res.ok) throw new Error("bad response");
-                        return res.json();
-                    })
-                    .then(data => {
-                        const isLive = !!(data && data.livestream);
-                        kickPill.classList.remove("offline", "live");
-                        kickPill.classList.add(isLive ? "live" : "offline");
-                        kickPill.querySelector(".live-text").textContent = isLive ? "Live Now" : "Offline";
-                    })
-                    .catch(() => {
-                        // חסימת CORS / שגיאת רשת - נשארים עם מצב ברירת מחדל ניטרלי
-                        kickPill.classList.remove("live");
-                        kickPill.classList.add("offline");
-                        kickPill.querySelector(".live-text").textContent = "Watch Live";
-                    });
-            }
-
-            // === רקע חלקיקים מונפש ===
-            const canvas = document.getElementById("particles-bg");
-            const ctx = canvas.getContext("2d");
-            let particles = [];
-
-            function resizeCanvas() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-
-            // גוונים חמים - זהב/ענבר/כתום - לתחושת "גחלים" מרובות-גוונים ולא נקודה צהובה אחידה
-            const EMBER_COLORS = ["255, 204, 51", "255, 170, 60", "255, 140, 20"];
-
-            function initParticles() {
-                // צפיפות מוגברת עוד יותר - "גחלים" זוהרות וגדולות יותר, פורחות ברחבי כל הרקע
-                const count = Math.min(480, Math.floor((window.innerWidth * window.innerHeight) / 4800));
-                particles = Array.from({ length: count }, () => {
-                    const color = EMBER_COLORS[Math.floor(Math.random() * EMBER_COLORS.length)];
-                    const o = Math.random() * 0.5 + 0.15;
-                    return {
-                        x: Math.random() * canvas.width,
-                        y: Math.random() * canvas.height,
-                        // רדיוס גדול משמעותית יותר (היה 1.5-4.0px, כלומר קוטר 3-8px) - קוטר
-                        // 6-16px עכשיו, בערך כפול, כל גחלת בודדת בולטת וניכרת משמעותית יותר
-                        r: Math.random() * 5 + 3,
-                        // תנועה משוטטת דו-ממדית, מהירה משמעותית יותר (פי 3, היה *0.2) - vx/vy
-                        // סימטריים סביב 0 בשני הצירים, כל חלקיק נודד במסלול האקראי-עצמאי שלו
-                        // על פני כל המסך, בלי הטיה קבועה לכיוון מסוים (לא "עולה" יותר, לא
-                        // "שוקעת" - נודדת, רק מהר יותר)
-                        vx: (Math.random() - 0.5) * 0.6,
-                        vy: (Math.random() - 0.5) * 0.6,
-                        o,
-                        // מחרוזת ה-rgba מחושבת פעם אחת בזמן היצירה במקום להיבנות מחדש
-                        // בכל פריים לכל חלקיק (עד 480 הקצאות מחרוזת מיותרות בשנייה, שהיו
-                        // מייצרות לחץ GC מתמשך על ה-main thread ללא שום סיבה - הצבע/השקיפות
-                        // של כל חלקיק קבועים לאורך חייו)
-                        fillStyle: `rgba(${color}, ${o})`
-                    };
-                });
-            }
-
-            // הקנבס יושב מתחת לכל פאנלי הזכוכית (backdrop-filter: blur) - כל פעם שהוא נצבע
-            // מחדש, כרום נאלץ לדגום ולטשטש מחדש את הרקע שמאחורי כל פאנל כזה. הגבלה מפורשת
-            // ל-30fps (במקום להסתמך על 60fps של requestAnimationFrame) חוצה בערך לחצי את
-            // תדירות הטריגר הזה. המהירות הנתפסת של הגחלים (px/שנייה) נשארת זהה במדויק כי
-            // התזוזה בכל עדכון מנורמלת לפי הזמן שבאמת חלף (deltaTime), לא לפי מספר הפריימים -
-            // כך שהעיצוב/התנועה הכוללת זהים, רק קצב הדגימה בפועל נמוך יותר
-            const PARTICLE_FRAME_INTERVAL_MS = 1000 / 30;
-            const REFERENCE_FRAME_MS = 1000 / 60;
-            let lastParticleFrameTime = null;
-
-            function drawParticles(timestamp) {
-                // דגל גלובלי שנקבע ע"י מד ה-FPS ב-script.js - אם הרינדור בפועל איטי מדי
-                // (בד"כ Hardware Acceleration כבוי בדפדפן), עוצרים את הלולאה לגמרי במקום
-                // רק לדלג על הציור - כדי לא להמשיך לבקש פריימים ולתפוס זמן מעבד לחינם.
-                // הקנבס עצמו מוסתר ע"י body.low-perf #particles-bg (ר' style.css)
-                if (window.isLowPerfDevice) {
-                    return;
-                }
-                if (!document.hidden &&
-                    (lastParticleFrameTime === null || timestamp - lastParticleFrameTime >= PARTICLE_FRAME_INTERVAL_MS)) {
-                    const dt = lastParticleFrameTime === null ? REFERENCE_FRAME_MS : (timestamp - lastParticleFrameTime);
-                    lastParticleFrameTime = timestamp;
-                    const speedScale = dt / REFERENCE_FRAME_MS;
-
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    particles.forEach(p => {
-                        p.x += p.vx * speedScale;
-                        p.y += p.vy * speedScale;
-
-                        // ברגע שחלקיק מגיע לטווח של EDGE_MARGIN פיקסלים מכל אחד מארבעת קצוות
-                        // המסך, הוא "נולד מחדש" מיידית בנקודה פנימית אקראית (10%-90% מהרוחב/
-                        // הגובה) עם וקטור מהירות חדש ואקראי לגמרי - במקום רק לגלוש לצד הנגדי.
-                        // כך חלקיקים לעולם לא מצטברים/קופאים קרוב לקצוות, ותמיד נעים בצורה
-                        // חלקה ורציפה בתוך שטח המסך
-                        const EDGE_MARGIN = 20;
-                        if (p.x < EDGE_MARGIN || p.x > canvas.width - EDGE_MARGIN ||
-                            p.y < EDGE_MARGIN || p.y > canvas.height - EDGE_MARGIN) {
-                            p.x = canvas.width * (0.1 + Math.random() * 0.8);
-                            p.y = canvas.height * (0.1 + Math.random() * 0.8);
-                            p.vx = (Math.random() - 0.5) * 0.6;
-                            p.vy = (Math.random() - 0.5) * 0.6;
-                        }
-
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                        ctx.fillStyle = p.fillStyle;
-                        ctx.fill();
-                    });
-                }
-                requestAnimationFrame(drawParticles);
-            }
-
-            // מיזוג אירועי resize מרובים (דפדפנים - ובפרט Chrome בזמן גרירת שינוי גודל חלון -
-            // יורים resize עשרות פעמים בשנייה) לכל היותר פעם אחת לכל פריים בפועל, בדיוק כמו
-            // הדפוס שכבר קיים כאן עבור mousemove/cursorGlow - במקום לבנות מחדש את כל מערך
-            // החלקיקים (עד 480 אובייקטים) בכל אירוע resize בודד תוך כדי הגרירה
-            let resizeRafPending = false;
-            function scheduleParticleResize() {
-                if (!resizeRafPending) {
-                    resizeRafPending = true;
-                    requestAnimationFrame(function() {
-                        resizeRafPending = false;
-                        resizeCanvas();
-                        initParticles();
-                    });
-                }
-            }
-            window.addEventListener("resize", scheduleParticleResize);
-
-            // חלק מדפדפני המובייל (בעיקר ב-iOS/אנדרואיד ישנים) לא תמיד יורים "resize" רגיל
-            // כשסרגל הכתובת/הכלים מתכווץ או מתרחב תוך כדי גלילה - מה שמשנה בפועל את הגובה
-            // הזמין אבל משאיר את canvas.height "תקוע" על מדידה ישנה. visualViewport.resize
-            // הוא אירוע נפרד, מדויק יותר, שמכסה בדיוק את המקרה הזה כשהוא קיים בדפדפן
-            if (window.visualViewport) {
-                window.visualViewport.addEventListener("resize", scheduleParticleResize);
-            }
-
-            resizeCanvas();
-            initParticles();
-            requestAnimationFrame(drawParticles);
-
-            // === זוהר עוקב אחר העכבר - מעקב מיידי, ללא עיכוב/אינטרפולציה ===
-            // עדכון ה-DOM מרוכז דרך requestAnimationFrame - גם אם mousemove יורה עשרות פעמים
-            // בין שני פריימים, נכתוב ל-style רק פעם אחת לכל פריים בפועל (לא חוסם/מציף את ה-main thread)
-            const cursorGlow = document.getElementById("cursorGlow");
-            let cursorActive = false;
-            let cursorX = 0;
-            let cursorY = 0;
-            let cursorRafPending = false;
-            // הזוהר הזה יושב על z-index:-1, מתחת לאותם פאנלי זכוכית - כל תזוזה שלו במהלך
-            // ניווט/מעבר עכבר מעל הכרטיסים מכריחה את כרום לדגום מחדש את ה-backdrop-filter שלהם,
-            // בדיוק כמו הקנבס. אותה הגבלת קצב (30fps) כדי לא להציף בטריגרים בזמן תנועת עכבר רציפה
-            let lastCursorGlowFrameTime = 0;
-
-            function applyCursorGlow(timestamp) {
-                // עדיין בתוך חלון ה-throttle - נשארים "pending" ומבקשים פריים נוסף במקום
-                // לאפס את הדגל, כדי ש-mousemove לא יתזמן רצף כפול של rAF במקביל
-                if (timestamp - lastCursorGlowFrameTime < PARTICLE_FRAME_INTERVAL_MS) {
-                    requestAnimationFrame(applyCursorGlow);
-                    return;
-                }
-                cursorRafPending = false;
-                lastCursorGlowFrameTime = timestamp;
-                cursorGlow.style.transform = `translate(${cursorX}px, ${cursorY}px)`;
-            }
-
-            window.addEventListener("mousemove", function(e) {
-                cursorX = e.clientX;
-                cursorY = e.clientY;
-                if (!cursorRafPending) {
-                    cursorRafPending = true;
-                    requestAnimationFrame(applyCursorGlow);
-                }
-                if (!cursorActive) {
-                    cursorActive = true;
-                    cursorGlow.style.opacity = "1";
-                }
-            });
-
-            // === לידרבורד חי (CODES & LEADERBOARDS) ===
-            // חלוקת הפרסים - זהה בדיוק לנוסחה שרצה בצד nickpf.com עצמו (אומת מול קוד המקור
-            // שלהם): S(x)=50*round(x/50) על כל דרגה, ואז חלוקת השארית ב-±50. לדוגמה קופה
-            // 2,500 -> מקום ראשון 700, בדיוק כפי ש-nickpf.com מציג
-            const PRIZE_SHARE = { 1: 0.30, 2: 0.20, 3: 0.15, 4: 0.10, 5: 0.08, 6: 0.07, 7: 0.06, 8: 0.04 };
-            const DEFAULT_MONTHLY_REWARD = 2500;
-            const DEFAULT_CODE = "PF5";
-
-            // תמונת המצב הסטטית שנכתבת ע"י ה-GitHub Action המתוזמן (ר' scripts/update-leaderboard.js
-            // ו-.github/workflows/update-leaderboard.yml). same-origin, בלי CORS/פרוקסי - זהו
-            // המקור האמין הראשי. הוא מחליף את FALLBACK_PLAYERS המוקשח הישן, שהיה נתקע על
-            // נתוני חודש שעבר ברגע שכל הפרוקסי הציבוריים נפלו בו-זמנית (זה היה באג "הלידרבורד
-            // תקוע על החודש הקודם"). ה-Action תמיד שולף את אירוע החודש הנוכחי מ-nickpf.com,
-            // אז מעבר החודש מתגלגל אוטומטית בלי עריכה ידנית
-            const LEADERBOARD_SNAPSHOT_URL = "data/leaderboard.json";
-
-            // מפתח החודש הנוכחי ("YYYY-MM", שעון מקומי) - משמש לפסילת קאש/snapshot ששייכים
-            // לחודש שעבר, כדי שברגע מעבר החודש לא יוצגו "מנצחי" החודש הקודם
-            function currentPeriodKey() {
-                const now = new Date();
-                return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
-            }
-
-            function roundTo50(n) {
-                return 50 * Math.round(n / 50);
-            }
-
-            function computePrizes(monthlyReward) {
-                const ranks = Object.keys(PRIZE_SHARE).map(Number).sort((a, b) => a - b);
-                const prizes = {};
-                let allocated = 0;
-
-                ranks.forEach(rank => {
-                    const amount = roundTo50(monthlyReward * PRIZE_SHARE[rank]);
-                    prizes[rank] = amount;
-                    allocated += amount;
-                });
-
-                let remainder = roundTo50(monthlyReward) - allocated;
-                let i = 0;
-                const maxSteps = 200 * ranks.length;
-                while (remainder !== 0 && i < maxSteps) {
-                    const rank = ranks[i % ranks.length];
-                    const step = remainder > 0 ? 50 : -50;
-                    if (prizes[rank] + step >= 0) {
-                        prizes[rank] += step;
-                        remainder -= step;
-                    }
-                    i++;
-                }
-                return prizes;
-            }
-
-            // כותרת הבאנר ("🪙 2,500 CODE PF5 LEADERBOARD") - הסכום והקוד נגזרים כעת מהנתונים
-            // (monthlyReward/code) במקום להיות מוקשחים ב-HTML. זה היה חלק מהבאג: גם כשהנתונים
-            // התעדכנו, הטקסט "7,500" נשאר קבוע כי אף אחד לא ערך אותו ידנית במעבר החודש
-            function updateHeroTitle(monthlyReward, code) {
-                const amountEl = document.getElementById("heroAmount");
-                if (amountEl) {
-                    const text = "🪙 " + Number(monthlyReward || 0).toLocaleString("en-US");
-                    if (amountEl.textContent !== text) amountEl.textContent = text;
-                }
-                const codeEl = document.getElementById("heroCode");
-                if (codeEl && code && codeEl.textContent !== code) codeEl.textContent = code;
-            }
-
-            /* התג המשושה, הכתר, המסגרת התלת-ממדית וכותרות "WAGERED"/"PRIZE" כולם מצוירים
-               כבר בתוך קובצי ה-PNG החדשים (card-gold/silver/bronze.png) - ה-markup כאן נשאר
-               רק לתוכן הדינמי עצמו (אווטר/שם/סכומים), ממוקם באמצעות position:absolute
-               (ר' style.css) בתוך האזורים הריקים המיועדים שכבר מצוירים על גבי הפריים.
-               הפודיום מציג תמיד 3 כרטיסים (order 2,1,3), גם אם אין עדיין 3 שחקנים - דרגה
-               ריקה מקבלת מחלקת podium-card-empty, אווטר מוסתר, ושם "—" (בדיוק כמו nickpf.com
-               בתחילת חודש). המבנה קבוע, אז אחרי הבנייה הראשונה מעדכנים תוכן in-place בלבד,
-               בלי לגעת ב-innerHTML, כדי לא לאתחל מחדש את אנימציית הכניסה (podiumFadeIn) */
-            function podiumCardMarkup(rank) {
-                return `
-                    <div class="podium-card rank-${rank}" data-rank="${rank}">
-                        <img class="podium-avatar" alt="" onerror="this.onerror=null;this.src='assets/images/profile.jpg';">
-                        <span class="podium-name"></span>
-                        <span class="podium-wagered-value"></span>
-                        <span class="podium-prize-value"></span>
-                    </div>`;
-            }
-
-            function fillSlotAvatar(imgEl, player) {
-                const hasAvatar = !!(player && player.name && player.avatar);
-                if (hasAvatar) {
-                    if (imgEl.getAttribute("src") !== player.avatar) imgEl.src = player.avatar;
-                    imgEl.alt = player.name;
-                    imgEl.hidden = false;
-                } else {
-                    // מסירים src לגמרי (במקום מחרוזת ריקה) כדי שלא ייפול ל-onerror ויציג את
-                    // תמונת הפרופיל של הסטרימר בכל משבצת ריקה
-                    imgEl.removeAttribute("src");
-                    imgEl.alt = "";
-                    imgEl.hidden = true;
-                }
-            }
-
-            function renderPodium(top3, prizes) {
-                const podiumEl = document.getElementById("leaderboardPodium");
-                const order = [2, 1, 3];
-
-                let cards = Array.from(podiumEl.children).filter(function (c) {
-                    return c.classList && c.classList.contains("podium-card");
-                });
-                const structureOk = cards.length === 3 &&
-                    order.every(function (rank, idx) { return Number(cards[idx].dataset.rank) === rank; });
-
-                if (!structureOk) {
-                    podiumEl.innerHTML = order.map(podiumCardMarkup).join("");
-                    cards = Array.from(podiumEl.children);
-                }
-
-                cards.forEach(function (card) {
-                    const rank = Number(card.dataset.rank);
-                    const player = top3[rank - 1];
-                    const hasPlayer = !!(player && player.name);
-
-                    card.classList.toggle("podium-card-empty", !hasPlayer);
-                    fillSlotAvatar(card.querySelector(".podium-avatar"), player);
-
-                    const nameEl = card.querySelector(".podium-name");
-                    const name = hasPlayer ? player.name : "—";
-                    if (nameEl.textContent !== name) nameEl.textContent = name;
-
-                    const wageredEl = card.querySelector(".podium-wagered-value");
-                    const wageredText = "🪙 " + (hasPlayer ? Number(player.wagered || 0) : 0).toLocaleString("en-US");
-                    if (wageredEl.textContent !== wageredText) wageredEl.textContent = wageredText;
-
-                    const prizeEl = card.querySelector(".podium-prize-value");
-                    const prizeText = "🪙 " + Number(prizes[rank] || 0).toLocaleString("en-US");
-                    if (prizeEl.textContent !== prizeText) prizeEl.textContent = prizeText;
-                });
-            }
-
-            /* הטבלה מציגה תמיד את דרגות 4-8 (5 שורות), גם כשאין שם עדיין שחקן - שורה ריקה
-               מקבלת מחלקת leaderboard-row-empty ושם "—", בדיוק כמו nickpf.com. המבנה קבוע
-               (data-rank על כל שורה), אז אחרי הבנייה הראשונה מעדכנים תוכן in-place בלבד ולא
-               נוגעים ב-innerHTML - כך אין הבהוב/קפיצה ברענון השקט כל 60 שניות */
-            const LEADERBOARD_TABLE_RANKS = [4, 5, 6, 7, 8];
-
-            function leaderboardRowMarkup(rank) {
-                return `
-                    <tr data-rank="${rank}">
-                        <td><span class="rank-badge">${rank}</span></td>
-                        <td class="user-cell">
-                            <img class="row-avatar" alt="" onerror="this.onerror=null;this.src='assets/images/profile.jpg';">
-                            <span></span>
-                        </td>
-                        <td></td>
-                        <td class="prize-cell"></td>
-                    </tr>`;
-            }
-
-            function renderLeaderboardRows(rest, prizes) {
-                const rowsEl = document.getElementById("leaderboardRows");
-
-                let rows = Array.from(rowsEl.children).filter(function (row) {
-                    return row.dataset && row.dataset.rank;
-                });
-                const structureOk = rows.length === LEADERBOARD_TABLE_RANKS.length &&
-                    LEADERBOARD_TABLE_RANKS.every(function (rank, idx) {
-                        return Number(rows[idx].dataset.rank) === rank;
-                    });
-
-                if (!structureOk) {
-                    rowsEl.innerHTML = LEADERBOARD_TABLE_RANKS.map(leaderboardRowMarkup).join("");
-                    rows = Array.from(rowsEl.children);
-                }
-
-                rows.forEach(function (row, idx) {
-                    const rank = LEADERBOARD_TABLE_RANKS[idx];
-                    const player = rest[idx];
-                    const hasPlayer = !!(player && player.name);
-
-                    row.classList.toggle("leaderboard-row-empty", !hasPlayer);
-
-                    const badge = row.querySelector(".rank-badge");
-                    if (badge.textContent !== String(rank)) badge.textContent = String(rank);
-
-                    fillSlotAvatar(row.querySelector(".row-avatar"), player);
-
-                    const nameEl = row.querySelector(".user-cell span");
-                    const name = hasPlayer ? player.name : "—";
-                    if (nameEl.textContent !== name) nameEl.textContent = name;
-
-                    const wageredEl = row.children[2];
-                    const wageredText = "🪙 " + (hasPlayer ? Number(player.wagered || 0) : 0).toLocaleString("en-US");
-                    if (wageredEl.textContent !== wageredText) wageredEl.textContent = wageredText;
-
-                    const prizeEl = row.querySelector(".prize-cell");
-                    const prizeText = "🪙 " + Number(prizes[rank] || 0).toLocaleString("en-US");
-                    if (prizeEl.textContent !== prizeText) prizeEl.textContent = prizeText;
-                });
-            }
-
-            function renderLeaderboard(players, monthlyReward, code) {
-                const list = Array.isArray(players) ? players : [];
-                const prizes = computePrizes(monthlyReward);
-                const top3 = list.slice(0, 3);
-                const rest = list.slice(3, 8);
-
-                updateHeroTitle(monthlyReward, code);
-                renderPodium(top3, prizes);
-                renderLeaderboardRows(rest, prizes);
-            }
-
-            // === שכבת שליפה עם גיבוי דרך שרשרת CORS Proxies ===
-            // nickpf.com/kick.com לא שולחים כותרות access-control-allow-origin בפועל (נבדק
-            // ישירות מול שני השרתים), אז מנסים קריאה ישירה קודם, ואם היא נחסמת ע"י הדפדפן
-            // נופלים חזרה לרשימת פרוקסי ציבוריים. הסדר מבוסס על בדיקה חיה אמיתית: corsproxy.io
-            // חוסם כעת שימוש production בטיר החינמי ("Free usage is limited to localhost and
-            // development environments") - עובד רק מ-localhost/dev, לכן הוזז לסוף כ"אין מה
-            // להפסיד" בפרודקשן האמיתי. api.allorigins.win/raw הוא הראשי - אומת כעובד מול יעד
-            // אמיתי, עם latency אופייני של כ-7-9 שניות (לא באג, זו התנהגותו הרגילה), לכן
-            // timeout קריאות פרוקסי ארוך יותר מזה של קריאות ישירות. kick.com/nickpf.com עצמם
-            // (בניגוד ל-kicklogz.com שהוסר) הם שירותים יציבים ואמינים - שכבת הפרוקסי כאן קיימת
-            // רק כדי לעקוף חוסר CORS headers, לא כדי להתמודד עם origin לא יציב
-            const CORS_PROXIES = [
-                url => "https://api.allorigins.win/raw?url=" + encodeURIComponent(url),
-                url => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url),
-                url => "https://corsproxy.io/?url=" + encodeURIComponent(url)
-            ];
-            const DIRECT_FETCH_TIMEOUT_MS = 6000;
-            const PROXY_FETCH_TIMEOUT_MS = 15000;
-
-            async function fetchJson(url, timeoutMs) {
-                const res = await fetchWithTimeout(url, { headers: { "Accept": "application/json" } }, timeoutMs);
-                if (!res.ok) throw new Error("bad response: " + res.status);
-                return res.json();
-            }
-
-            // מריצים כמה ניסיונות fetch במקביל ומחזירים את הראשון שמצליח (Promise.race על
-            // "הצלחה", לא סתם על "סיום") - אם כולם נכשלים, מחזירים null במקום לדחות, כדי
-            // שהקריאה נשארת מתנהגת בדיוק כמו fetchJson הבודד מבחינת הקורא לה
-            function raceFirstSuccess(taskFns) {
-                return new Promise(resolve => {
-                    let remaining = taskFns.length;
-                    if (remaining === 0) { resolve(null); return; }
-                    taskFns.forEach(taskFn => {
-                        taskFn().then(resolve).catch(() => {
-                            remaining--;
-                            if (remaining === 0) resolve(null);
-                        });
-                    });
-                });
-            }
-
-            async function fetchJsonWithProxyFallback(url) {
-                // מריצים במקביל: קריאה ישירה + שני הפרוקסי הראשונים (allorigins, codetabs) -
-                // אלו יציבים גם בפרודקשן, כך שהתוצאה הראשונה שמצליחה "מנצחת" במקום לחכות
-                // ברצף לכל אחד בתורו. corsproxy.io נשאר מחוץ למירוץ ומנוסה רק כמוצא אחרון:
-                // הטיר החינמי שלו חסום לפרודקשן (עובד רק מ-localhost/dev, ר' הערה למעלה), אז
-                // לכלול אותו במירוץ לא מזרז כלום בפרודקשן - רק מוסיף קריאת רשת מבוזבזת
-                const racedResult = await raceFirstSuccess([
-                    () => fetchJson(url, DIRECT_FETCH_TIMEOUT_MS),
-                    () => fetchJson(CORS_PROXIES[0](url), PROXY_FETCH_TIMEOUT_MS),
-                    () => fetchJson(CORS_PROXIES[1](url), PROXY_FETCH_TIMEOUT_MS)
-                ]);
-                if (racedResult !== null) return racedResult;
-
-                try {
-                    return await fetchJson(CORS_PROXIES[2](url), PROXY_FETCH_TIMEOUT_MS);
-                } catch {
-                    return null;
-                }
-            }
-
-            // מחזיר null בכישלון (לא DEFAULT_MONTHLY_REWARD) - כדי שהקורא יוכל להעדיף את
-            // קופת הפרסים מה-snapshot הסטטי במקום לדרוס אותה בברירת מחדל שרירותית
-            async function fetchMonthlyReward() {
-                const data = await fetchJsonWithProxyFallback(`https://nickpf.com/api/prize?period=csgoroll&t=${Date.now()}`);
-                if (data && typeof data.monthlyPriceReward === "number") return data.monthlyPriceReward;
-                return null;
-            }
-
-            // תמונת מצב אחרונה שנשמרה ב-localStorage מקריאה חיה מוצלחת קודמת - משמשת לרינדור
-            // פריים-1 מיידי בביקור חוזר, אבל רק אם היא שייכת לחודש הנוכחי (ר' period למטה)
-            const LEADERBOARD_CACHE_KEY = "leaderboard_latest_cache";
-
-            // מסמן פורמט - קאש שנשמר עם ערך ישן יותר נמחק במקום להיקרא. מתעדכן כשמבנה הקאש
-            // או המקור משתנה. הועלה כאן כדי לזרוק קאש ישן מפורמט FALLBACK_PLAYERS הישן
-            const LEADERBOARD_BASELINE_VERSION = "2026-09-02-snapshot";
-
-            function saveLeaderboardCache(players, monthlyReward, code) {
-                try {
-                    localStorage.setItem(LEADERBOARD_CACHE_KEY, JSON.stringify({
-                        timestamp: Date.now(),
-                        baselineVersion: LEADERBOARD_BASELINE_VERSION,
-                        period: currentPeriodKey(),
-                        data: { players: players, monthlyReward: monthlyReward, code: code }
-                    }));
-                } catch {
-                    // localStorage חסום/מלא (למשל מצב פרטי) - לא קריטי, פשוט ממשיכים בלי קאש
-                }
-            }
-
-            function loadLeaderboardCache() {
-                try {
-                    const raw = localStorage.getItem(LEADERBOARD_CACHE_KEY);
-                    if (!raw) return null;
-                    const parsed = JSON.parse(raw);
-                    if (!parsed || !parsed.data || !Array.isArray(parsed.data.players)) return null;
-                    if (parsed.baselineVersion !== LEADERBOARD_BASELINE_VERSION) {
-                        localStorage.removeItem(LEADERBOARD_CACHE_KEY);
-                        return null;
-                    }
-                    return {
-                        players: parsed.data.players,
-                        monthlyReward: typeof parsed.data.monthlyReward === "number" ? parsed.data.monthlyReward : DEFAULT_MONTHLY_REWARD,
-                        code: typeof parsed.data.code === "string" ? parsed.data.code : DEFAULT_CODE,
-                        period: typeof parsed.period === "string" ? parsed.period : null
-                    };
-                } catch {
-                    return null;
-                }
-            }
-
-            // תמונת המצב הסטטית (data/leaderboard.json) שנכתבת ע"י ה-GitHub Action. same-origin,
-            // בלי CORS/פרוקסי - מהיר ואמין כמו fetch של קובץ CSS. מחזיר null בכישלון אמיתי
-            async function loadLeaderboardSnapshot() {
-                try {
-                    const res = await fetch(`${LEADERBOARD_SNAPSHOT_URL}?t=${Date.now()}`, { headers: { "Accept": "application/json" } });
-                    if (!res.ok) return null;
-                    const data = await res.json();
-                    if (!data || !Array.isArray(data.players)) return null;
-                    return {
-                        players: data.players,
-                        monthlyReward: typeof data.monthlyReward === "number" ? data.monthlyReward : DEFAULT_MONTHLY_REWARD,
-                        code: typeof data.code === "string" ? data.code : DEFAULT_CODE,
-                        period: typeof data.period === "string" ? data.period : null
-                    };
-                } catch {
-                    return null;
-                }
-            }
-
-            // true רק לפני ה-render הראשון אי-פעם - רק אז מציגים קאש באופן סינכרוני מיידי
-            // (רינדור "פריים 1"). בכל קריאה חוזרת ל-loadLeaderboard הדילוג הזה חיוני: בלעדיו,
-            // נתונים אמיתיים שכבר מוצגים היו נדרסים בחזרה לתמונת מצב ישנה לפני שה-fetch השקט
-            // מסתיים - בדיוק ה"הבהוב" שאסור שיקרה גם ברענון תקופתי
-            let leaderboardHasRenderedOnce = false;
-
-            async function loadLeaderboard() {
-                const currentPeriod = currentPeriodKey();
-                const cached = loadLeaderboardCache();
-                const cacheIsCurrent = !!(cached && cached.period === currentPeriod);
-
-                // רינדור סינכרוני מיידי - לפני כל await/fetch. קאש של חודש שעבר לא מצויר
-                // (אין יותר FALLBACK_PLAYERS מוקשח): עדיף שלד קצר עד שה-snapshot המקומי נטען
-                // מאשר להציג "מנצחי" חודש שעבר לרגע
-                if (!leaderboardHasRenderedOnce) {
-                    if (cacheIsCurrent) {
-                        renderLeaderboard(cached.players, cached.monthlyReward, cached.code);
-                    }
-                    leaderboardHasRenderedOnce = true;
-                }
-
-                let players = cacheIsCurrent ? cached.players : [];
-                let monthlyReward = cacheIsCurrent ? cached.monthlyReward : DEFAULT_MONTHLY_REWARD;
-                let code = (cached && cached.code) ? cached.code : DEFAULT_CODE;
-
-                // (1) מקור אמין ראשי - התמונה הסטטית מה-Action המתוזמן
-                const snapshot = await loadLeaderboardSnapshot();
-                if (snapshot) {
-                    monthlyReward = snapshot.monthlyReward;
-                    code = snapshot.code || code;
-                    if (snapshot.period === null || snapshot.period === currentPeriod) {
-                        players = snapshot.players;
-                    } else {
-                        // החודש התחלף אבל ה-Action עדיין לא פרסם את החודש החדש - מציגים לוח
-                        // ריק לחודש החדש (גלגול אוטומטי), לא את מנצחי החודש שעבר
-                        players = [];
-                    }
-                    renderLeaderboard(players, monthlyReward, code);
-                }
-
-                // (2) שכבה חיה best-effort מעל התמונה הסטטית - טרייה יותר כשהפרוקסי עובד.
-                // תמיד מחזירה את אירוע החודש הנוכחי (אין month id), אז זה גם "מגלה" חודש חדש
-                // מיד גם אם ה-snapshot מפגר. אם היא נכשלת - התמונה הסטטית שכבר צוירה נשארת
-                const data = await fetchJsonWithProxyFallback(`https://nickpf.com/api/csgoroll-leaderboard?t=${Date.now()}`);
-                const liveFetchSucceeded = !!(data && data.success === true && Array.isArray(data.players));
-                if (liveFetchSucceeded) {
-                    players = data.players;
-                }
-
-                const liveReward = await fetchMonthlyReward();
-                if (typeof liveReward === "number") monthlyReward = liveReward;
-
-                renderLeaderboard(players, monthlyReward, code);
-
-                // שומרים קאש רק כשה-fetch החי הצליח - כישלון חולף משמר את הקאש הקיים
-                if (liveFetchSucceeded) {
-                    saveLeaderboardCache(players, monthlyReward, code);
-                }
-            }
-
-            // === DONATORS (לוחות "טופ גיפטרים" חיים מ-Kick) ===
-            // שמות המשתמשים מגיעים ממקור חיצוני/ציבורי (כל משתמש קיק יכול לבחור את שם המשתמש
-            // שלו) - בניגוד לנתוני ה-CSGORoll למעלה שמקורם בשרת מהימן של בעל האתר עצמו, כאן
-            // חובה לברוח (escape) כל תו HTML לפני הזרקה ל-innerHTML כדי למנוע XSS משם משתמש זדוני
-            function escapeHtml(str) {
-                return String(str).replace(/[&<>"']/g, function (ch) {
-                    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
-                });
-            }
-
-            // תגי תמונה (PNG שהמשתמש סיפק, לא SVG/אמוג'י) לכמות המתנות/Kicks בכל שורה ובכותרות
-            // העמודות - cash.png ל-Kicks, gift.png ל-Gifted Subs
-            const DONATORS_ICONS = {
-                gifts: '<img class="donator-quantity-icon" src="assets/images/gift.png" alt="" aria-hidden="true">',
-                kicks: '<img class="donator-quantity-icon" src="assets/images/cash.png" alt="" aria-hidden="true">'
-            };
-
-            // true רק בזמן ה-render היחיד שמקורו במעבר מצב ידני/אוטומטי (ר' setDonatorsMode
-            // למטה) - קובע אם השורות החדשות מקבלות את מחלקת stagger-הכניסה (donators-row-stagger,
-            // ר' CSS). רענון תקופתי רגיל של אותו מצב (loadDonators שרץ כל שעה) לא מדליק את זה,
-            // כך שהאפקט מופיע רק ב"מעבר" בפועל בין הטאבים, לא בכל עדכון נתונים שקט ברקע
-            let donatorsIsModeSwitchRender = false;
-
-            /* אותו עיקרון diff-DOM כמו renderPodium למעלה: במקום לזרוק את כל ה-tbody ולבנות
-               מחדש בכל רענון שקט ברקע (מה שגרם להבהוב/קפיצה של שורות Kicks/Subs כל 60 שניות,
-               כולל ריצוד ה-avatar/מספרים גם כשהם לא השתנו בפועל), משווים לפי username (מפתח
-               יציב, לא לפי אינדקס - אינדקס משתנה כשהדירוג מתחלף) מול ה-DOM הקיים:
-               - שורה קיימת עם אותו username: מעדכנים rank/first-class/quantity רק אם השתנו
-               - משתמש חדש בטופ 10: נבנית שורה חדשה
-               - משתמש שירד מהטופ 10: השורה שלו מוסרת
-               - הסדר משוחזר תמיד באמצעות insertBefore, שמזיז node קיים בלי להרוס אותו (בניגוד
-               ל-remove+re-append) כשהוא כבר לא באינדקס הנכון
-               מעבר מצב ידני/אוטומטי (gifts<->kicks, ר' setDonatorsMode) ממשיך לבנות הכל מחדש
-               במפורש כדי לשמר את אנימציית ה-stagger בכניסה - שם מדובר בשתי רשימות שונות
-               לגמרי, לא בעדכון שקט של אותה רשימה, כך שאין טעם (ואין רצון) ל-diff שם */
-            function renderDonatorTable(tbodyId, gifters, emptyMessage, iconHtml) {
-                const tbody = document.getElementById(tbodyId);
-                if (!tbody) return;
-
-                const list = Array.isArray(gifters) ? gifters.slice(0, 10) : [];
-
-                if (list.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="3" class="loading-row">${emptyMessage}</td></tr>`;
-                    return;
-                }
-
-                function buildRow(g, idx, staggerClass) {
-                    const isFirst = idx === 0;
-                    const tr = document.createElement("tr");
-                    tr.dataset.username = g.username;
-                    tr.className = (isFirst ? "rank-first" : "") + staggerClass;
-                    tr.innerHTML = `
-                        <td><span class="rank-badge${isFirst ? " rank-badge-first" : ""}">${idx + 1}</span></td>
-                        <td class="donator-user-cell"><span>${escapeHtml(g.username)}</span></td>
-                        <td class="gift-count-cell">${iconHtml}<span class="gift-count-value">${Number(g.quantity || 0).toLocaleString("en-US")}</span></td>`;
-                    return tr;
-                }
-
-                if (donatorsIsModeSwitchRender) {
-                    tbody.innerHTML = "";
-                    list.forEach(function (g, idx) {
-                        tbody.appendChild(buildRow(g, idx, " donators-row-stagger"));
-                    });
-                    return;
-                }
-
-                // מנקים מראש שורות "placeholder" ישנות בלי data-username (מסך הטעינה
-                // הראשוני/מצב ריק קודם) - הן לעולם לא נחשבות בנות-שימוש-חוזר ל-diff
-                Array.from(tbody.children).forEach(function (row) {
-                    if (!row.dataset || !row.dataset.username) row.remove();
-                });
-
-                const existingByUsername = new Map();
-                Array.from(tbody.children).forEach(function (row) {
-                    existingByUsername.set(row.dataset.username, row);
-                });
-
-                list.forEach(function (g, idx) {
-                    const isFirst = idx === 0;
-                    let row = existingByUsername.get(g.username);
-
-                    if (row) {
-                        existingByUsername.delete(g.username);
-                        row.classList.toggle("rank-first", isFirst);
-
-                        const badge = row.querySelector(".rank-badge");
-                        if (badge.textContent !== String(idx + 1)) badge.textContent = String(idx + 1);
-                        badge.classList.toggle("rank-badge-first", isFirst);
-
-                        const quantityEl = row.querySelector(".gift-count-value");
-                        const newQuantityText = Number(g.quantity || 0).toLocaleString("en-US");
-                        if (quantityEl.textContent !== newQuantityText) quantityEl.textContent = newQuantityText;
-                    } else {
-                        row = buildRow(g, idx, "");
-                    }
-
-                    const refNode = tbody.children[idx] || null;
-                    if (refNode !== row) tbody.insertBefore(row, refNode);
-                });
-
-                // משתמשים שנשארו במפה הם כאלה שירדו מהטופ 10 ברענון הזה - השורות שלהם מוסרות
-                existingByUsername.forEach(function (row) {
-                    row.remove();
-                });
-            }
-
-            // === סבב אוטומטי "Gifted Subs" / "Top Kicks" ===
-            // Gifted Subs: קריאה חיה ישירה ל-kick.com (עם גיבוי פרוקסי, ר' fetchJsonWithProxyFallback
-            // למעלה) - זה מקור רשמי, יציב, מהיר, ולא זקוק לשום דבר מעבר לזה.
-            //
-            // Top Kicks: kick.com לא חושף נתוני Kicks (מטבע הפלטפורמה) בשום endpoint ציבורי-רשמי
-            // בלי OAuth מול בעל הערוץ (נבדק ואומת בעבר). הפתרון: web.kick.com/api/v1/kicks/{id}/leaderboard
-            // הוא endpoint פנימי לא-מתועד של Kick עצמו (לא צד שלישי) שמחזיר נתונים אמיתיים בלי
-            // OAuth - התגלה בבדיקת קוד פתוח (ציבורי) של אתר דומה של סטרימר אחר שמשתמש באותו
-            // endpoint. מכיוון שאין לו CORS headers והוא לא בהכרח יציב מספיק לקריאה חיה בכל טעינת
-            // עמוד (ולפי הנחיה מפורשת של המשתמש), הוא *לא* נקרא ישירות מהדפדפן - GitHub Action
-            // מתוזמן (ר' .github/workflows/update-kicks.yml) קורא לו כל 15-30 דקות בצד השרת וכותב
-            // תמונת מצב סטטית ל-data/kicks.json, שהעמוד קורא בקריאת fetch רגילה, מקומית (same-origin,
-            // בלי CORS/פרוקסי/latency רשת חיצונית בכלל) - זהה בעלות ל-fetch של קובץ JS/CSS רגיל
-            let lastGiftsAllTime = [];
-            let lastGiftsWeekly = [];
-            let lastKicksAllTime = [];
-            let lastKicksWeekly = [];
-
-            // הערה (נבדק ואומת ישירות מול שני ה-endpoints של Kick ב-2026-07-26, יום ראשון/
-            // תחילת שבוע): ייתכן פער בין "Weekly Kicks" ל-"Weekly Gifted Subs" בתחילת השבוע -
-            // gifts_week (ה-endpoint הציבורי) התאפס ל-[] בדיוק בגבול השבוע, בעוד kicks_gifts_week
-            // (ה-endpoint הפנימי) עדיין הציג נתונים באותו רגע בדיוק. זה פער אמיתי בצד קיק עצמו
-            // בין האופן שבו הם מאפסים/מחשבים "שבועי" לכל אחד מהמדדים - לא קאש תקוע ולא באג כאן.
-            // שני הצדדים מציגים בדיוק את מה שקיק מחזיר; אין מה "לתקן" בלי לזייף/להסתיר נתונים
-            // אמיתיים
-            function renderDonators() {
-                if (donatorsMode === "kicks") {
-                    renderDonatorTable("donatorsAllTimeRows", lastKicksAllTime, "אין נתוני Kicks זמינים", DONATORS_ICONS.kicks);
-                    renderDonatorTable("donatorsWeeklyRows", lastKicksWeekly, "אין נתוני Kicks לשבוע האחרון", DONATORS_ICONS.kicks);
-                } else {
-                    renderDonatorTable("donatorsAllTimeRows", lastGiftsAllTime, "אין נתוני מתנות עדיין", DONATORS_ICONS.gifts);
-                    renderDonatorTable("donatorsWeeklyRows", lastGiftsWeekly, "אין נתוני מתנות עדיין", DONATORS_ICONS.gifts);
-                }
-            }
-
-            // אין לזה "נתוני גיבוי" אמיתיים כמו ל-CSGORoll (אין תמונת מצב ישנה ידועה ואמיתית
-            // לבדות) - אם השליפה נכשלת, נשארים במסך "טוען..." הראשוני עד שהפולינג התקופתי
-            // הבא מצליח, במקום להציג מספרים מומצאים
-            async function loadDonators() {
-                const data = await fetchJsonWithProxyFallback(`https://kick.com/api/v2/channels/pedrofederer/leaderboards?t=${Date.now()}`);
-                if (data) {
-                    lastGiftsAllTime = Array.isArray(data.gifts) ? data.gifts : [];
-                    lastGiftsWeekly = Array.isArray(data.gifts_week) ? data.gifts_week : [];
-                }
-
-                // null (לא { lifetime: [], weekly: [] }) מסמן כישלון שליפה בפועל - ר' הערה
-                // ב-loadKicksSnapshot למטה. שומרים על lastKicksAllTime/lastKicksWeekly הקודמים
-                // במקרה כזה במקום לדרוס אותם ברשימות ריקות, בדיוק כמו התבנית הקיימת כבר
-                // ל-lastGiftsAllTime/lastGiftsWeekly למעלה (if (data) {...}) - כך שכישלון חולף
-                // בפולינג התקופתי לא "מרוקן" טבלה שכבר הציגה נתונים תקינים בהצלחה
-                const kicks = await loadKicksSnapshot();
-                if (kicks) {
-                    lastKicksAllTime = kicks.lifetime;
-                    lastKicksWeekly = kicks.weekly;
-                }
-
-                renderDonators();
-            }
-
-            // קריאה מקומית פשוטה, בלי proxy/retry/timeout ארוך - data/kicks.json הוא קובץ סטטי
-            // באותו origin בדיוק כמו index.html/style.css עצמם, לא endpoint רשת חיצוני.
-            // מחזירים null במפורש עבור כישלון שליפה בפועל (סטטוס לא-תקין/JSON פגום/שגיאת רשת) -
-            // לא אותו דבר כמו "הקובץ עדיין לא קיים כי ריצה ראשונה של ה-GitHub Action טרם קרתה",
-            // שזה מצב תקין (200 עם lifetime/weekly ריקים בפועל, לא נחשב שגיאה כלל). ההבחנה
-            // הזו מאפשרת ל-loadDonators למעלה לשמר את הנתונים הידועים האחרונים בכישלון אמיתי,
-            // במקום להציג טבלה ריקה למשתמש רק בגלל תקלת רשת חולפת
-            async function loadKicksSnapshot() {
-                try {
-                    const res = await fetch(`data/kicks.json?t=${Date.now()}`, { headers: { "Accept": "application/json" } });
-                    if (!res.ok) return null;
-                    const data = await res.json();
-                    return {
-                        lifetime: Array.isArray(data.lifetime) ? data.lifetime : [],
-                        weekly: Array.isArray(data.weekly) ? data.weekly : []
-                    };
-                } catch {
-                    return null;
-                }
-            }
-
-            const DONATORS_COLUMN_LABELS = { gifts: "SUBS", kicks: "KICKS" };
-            let donatorsMode = "gifts"; // "gifts" | "kicks"
-            const donatorsUnitHeaders = document.querySelectorAll(".donators-unit-header");
-            const donatorsTableWraps = document.querySelectorAll(".donator-table-wrap");
-            const donatorsSwitchBarEl = document.getElementById("donatorsSwitchBar");
-            const donatorsSwitchSides = donatorsSwitchBarEl ? donatorsSwitchBarEl.querySelectorAll(".donators-switch-side") : [];
-            const donatorsSwitchCountdownEl = document.getElementById("donatorsSwitchCountdown");
-            const donatorsPanelEl = document.getElementById("tab-donators");
-
-            // ממלא את כותרת העמודה הן באייקון (cash.png/gift.png) והן בטקסט - נקרא גם כאן
-            // וגם בטעינת הדף (למטה), לא רק במעבר מצב, כדי שהתמונה תופיע כבר בתצוגה הראשונית
-            function updateDonatorsUnitHeaders(mode) {
-                donatorsUnitHeaders.forEach(function (th) {
-                    th.innerHTML = `<span class="donators-header-label">${DONATORS_ICONS[mode]} ${DONATORS_COLUMN_LABELS[mode]}</span>`;
-                });
-            }
-            updateDonatorsUnitHeaders(donatorsMode);
-
-            function setDonatorsMode(mode) {
-                if (mode === donatorsMode) return;
-                donatorsMode = mode;
-
-                donatorsSwitchSides.forEach(function (side) {
-                    const isActive = side.dataset.mode === mode;
-                    side.classList.toggle("active", isActive);
-                    side.setAttribute("aria-selected", isActive ? "true" : "false");
-                });
-
-                updateDonatorsUnitHeaders(mode);
-
-                // מעבר "pop" גבוה-נראות - מוסיפים "switching-out" (שלב 1: כיווץ+שקיעה+דעיכה,
-                // 0.2s), מחליפים את תוכן הטבלה כשהיא כבר שקופה, ואז "קופצים" מיידית למצב
-                // ההתחלה של הכניסה (switching-in, עם transition:none ב-CSS) ומסירים אותה
-                // בפריים הבא - כך התוכן החדש "קופץ" למקום עם spring bounce (שלב 2, 0.3s).
-                // בכוונה רץ תמיד במלואו, כולל תחת low-perf/prefers-reduced-motion - הוגדר
-                // כך זמנית לפי בקשה מפורשת כדי לוודא שהאנימציה נראית לעין בבדיקה
-                const switchDelayMs = 200; // תואם את משך .donators-switching-out (0.2s)
-
-                donatorsTableWraps.forEach(function (wrap) {
-                    wrap.classList.add("donators-switching-out");
-                });
-
-                setTimeout(function () {
-                    donatorsIsModeSwitchRender = true;
-                    renderDonators();
-                    donatorsIsModeSwitchRender = false;
-
-                    donatorsTableWraps.forEach(function (wrap) {
-                        wrap.classList.remove("donators-switching-out");
-                        wrap.classList.add("donators-switching-in");
-                        // כפיית reflow - חובה כדי שהדפדפן יקליט בפועל את מצב ההתחלה (מכווץ,
-                        // שקוף, מוזז) לפני שהמחלקה מוסרת, אחרת שני השינויים עלולים להתמזג
-                        // לפריים אחד בלי שום אנימציה נראית לעין
-                        void wrap.offsetWidth;
-                    });
-
-                    requestAnimationFrame(function () {
-                        donatorsTableWraps.forEach(function (wrap) {
-                            wrap.classList.remove("donators-switching-in");
-                        });
-                    });
-                }, switchDelayMs);
-            }
-
-            // === רוטציה אוטומטית + ספירה לאחור מספרית - מחליפה בין Gifted Subs ל-Top Kicks
-            // כל 10 שניות, ורק כשטאב ה-DONATORS בפועל פעיל/גלוי. בכוונה *אין* כאן עצירה
-            // ב-hover - הספירה יורדת ברצף בלי הפרעה עד למעבר האוטומטי הבא; לחיצה על צד
-            // (או Enter/Space, מובנה בתגי <button>) היא הדרך היחידה לעצור/לאפס את המחזור
-            // באמצע. setInterval פשוט של שנייה - עדכון טקסט בלבד, זול מספיק שרץ גם תחת
-            // body.low-perf בלי צורך לבטל אותו ===
-            const DONATORS_AUTO_ROTATE_SECONDS = 10;
-            let donatorsCountdownValue = DONATORS_AUTO_ROTATE_SECONDS;
-            let donatorsCountdownTimerId = null;
-
-            function updateDonatorsCountdownDisplay() {
-                if (donatorsSwitchCountdownEl) {
-                    donatorsSwitchCountdownEl.textContent = String(donatorsCountdownValue).padStart(2, "0");
-                }
-            }
-
-            function startDonatorsAutoRotateCycle() {
-                clearInterval(donatorsCountdownTimerId);
-                donatorsCountdownValue = DONATORS_AUTO_ROTATE_SECONDS;
-                updateDonatorsCountdownDisplay();
-
-                donatorsCountdownTimerId = setInterval(function () {
-                    donatorsCountdownValue--;
-
-                    if (donatorsCountdownValue <= 0) {
-                        // donatorsPanelEl כבר קאשור למעלה - אין צורך לשלוף מחדש מה-DOM בכל טיק
-                        const isVisible = !!(donatorsPanelEl && donatorsPanelEl.classList.contains("active"));
-                        if (isVisible) {
-                            setDonatorsMode(donatorsMode === "gifts" ? "kicks" : "gifts");
-                        }
-                        donatorsCountdownValue = DONATORS_AUTO_ROTATE_SECONDS;
-                    }
-
-                    updateDonatorsCountdownDisplay();
-                }, 1000);
-            }
-
-            // לחיצה (או Enter/Space, מובנה בתגי <button>) על צד בוחרת אותו ישירות ומאפסת
-            // את מחזור ה-10 שניות מההתחלה - כך שהבחירה הידנית לא "מתבטלת" כמעט מיד ע"י
-            // המחזור האוטומטי שכבר היה בעיצומו
-            donatorsSwitchSides.forEach(function (side) {
-                side.addEventListener("click", function () {
-                    if (side.dataset.mode === donatorsMode) return;
-                    setDonatorsMode(side.dataset.mode);
-                    startDonatorsAutoRotateCycle();
-                });
-            });
-
-            // === רענון תקופתי של הלידרבורד + Kicks & Subs (כל 60 שניות) ===
-            const LEADERBOARD_POLL_INTERVAL_MS = 60000; // 60 שניות - נתונים טריים בלי להציף את הפרוקסי/השרת
-            let leaderboardPollTimerId = null; // נשמר כדי למנוע יצירת אינטרוול כפול בטעות
-            let lastLeaderboardFetchAt = 0;
-
-            // renderLeaderboard/renderDonators כבר עושים עדכון innerHTML ממוקד בתוך האזורים
-            // הרלוונטיים בלבד - לא נוגעים בשאר העמוד, כך שאין קפיצת גלילה או ריצוד פריסה
-            // כשהרענון קורה ברקע. loadDonators כולל גם את הפולינג של data/kicks.json
-            // (ר' loadKicksSnapshot למעלה, עם cache-busting ?t=Date.now() משלו) - מחובר
-            // לאותו מחזור בדיוק, ללא אינטרוול/טיימר נפרד
-            // false רק לפני הקריאה הראשונה אי-פעם ל-pollLeaderboard. חייבת לרוץ תמיד, גם אם
-            // document.hidden === true באותו רגע (למשל קישור שנפתח בטאב חדש-ברקע) - אחרת
-            // הביקור הראשון נתקע על FALLBACK_PLAYERS/קאש ישן עד שהמשתמש בפועל עובר לטאב
-            // (visibilitychange) או עד הטיק הבא של האינטרוול, בדיוק הבאג שדווח. רק טיקים
-            // תקופתיים (אחרי הראשון) מדלגים כשהטאב לא גלוי, כדי לא לבזבז קריאות רשת/מכסת
-            // פרוקסי על משתמש שלא בכלל מסתכל
-            let hasPolledLeaderboardOnce = false;
-
-            function pollLeaderboard() {
-                if (hasPolledLeaderboardOnce && document.hidden) return;
-                hasPolledLeaderboardOnce = true;
-
-                lastLeaderboardFetchAt = Date.now();
-                loadLeaderboard().catch(function (err) {
-                    console.warn("[leaderboard] unexpected failure during periodic refresh, previous data stays visible", err);
-                });
-                loadDonators().catch(function (err) {
-                    console.warn("[donators] unexpected failure during periodic refresh, previous data stays visible", err);
-                });
-            }
-
-            // גם אם קורה כשל בלתי צפוי, נתוני הגיבוי כבר מוצגים - זה רק לוג שקט, לא חוסם כלום
-            pollLeaderboard();
-
-            if (!leaderboardPollTimerId) {
-                leaderboardPollTimerId = setInterval(pollLeaderboard, LEADERBOARD_POLL_INTERVAL_MS);
-            }
-
-            // אם המשתמש עזב את הטאב וחזר - מרעננים מיידית וללא רעש (בלי לחכות לטיק הבא של
-            // האינטרוול), כדי שהנתונים לעולם לא יישארו "תקועים" ישן מדי בזמן שהוא לא הסתכל
-            document.addEventListener("visibilitychange", function () {
-                if (!document.hidden) {
-                    pollLeaderboard();
-                }
-            });
-
-            // === טיימר ספירה לאחור עד סוף החודש ===
-            function getMonthEndTarget() {
-                const now = new Date();
-                return new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
-            }
-
-            // נשלפים פעם אחת בלבד - לא בכל טיק - כדי לחסוך 6 חיפושי DOM חוזרים ומיותרים
-            // בכל שנייה, לנצח, כל עוד העמוד פתוח
-            const cdDaysEl = document.getElementById("cdDays");
-            const cdHoursEl = document.getElementById("cdHours");
-            const cdMinutesEl = document.getElementById("cdMinutes");
-            const cdSecondsEl = document.getElementById("cdSeconds");
-            const cdDateEl = document.getElementById("cdDate");
-            const secondsBox = cdSecondsEl.closest(".timer-box");
-
-            function updateCountdown() {
-                const target = getMonthEndTarget();
-                const diff = Math.max(0, target - new Date());
-
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                const minutes = Math.floor((diff / (1000 * 60)) % 60);
-                const seconds = Math.floor((diff / 1000) % 60);
-
-                cdDaysEl.textContent = String(days).padStart(2, "0");
-                cdHoursEl.textContent = String(hours).padStart(2, "0");
-                cdMinutesEl.textContent = String(minutes).padStart(2, "0");
-                cdSecondsEl.textContent = String(seconds).padStart(2, "0");
-
-                // מפעילים מחדש את אנימציית ה-CSS בלי לכפות reflow סינכרוני על כל הדף (היה
-                // void secondsBox.offsetWidth - קורא ל-layout מלא כל שנייה, יקר עם כמות
-                // ה-backdrop-filter/blur בעמוד) - שני requestAnimationFrame עוקבים מבטיחים
-                // שהדפדפן כבר צייר בלי המחלקה לפני שמוסיפים אותה בחזרה, בלי חסימת ה-main thread
-                secondsBox.classList.remove("tick");
-                requestAnimationFrame(function () {
-                    requestAnimationFrame(function () {
-                        secondsBox.classList.add("tick");
-                    });
-                });
-
-                cdDateEl.textContent = "ENDS: " + (target.toLocaleDateString("en-US", {
-                    month: "short", day: "numeric"
-                }) + ", 11:59 PM").toUpperCase();
-            }
-
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
         });
-    </script>
+    }
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener("resize", update);
+    update();
+
+    /* הדגשת האזור הנוכחי בסרגל העליון */
+    if ("IntersectionObserver" in window) {
+        const links = document.querySelectorAll("[data-nav]");
+        const io = new IntersectionObserver(es => es.forEach(e => {
+            if (!e.isIntersecting) return;
+            links.forEach(a => { const on = a.dataset.nav === e.target.id; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+        }), { rootMargin: "-45% 0px -50% 0px" });
+        ["levels", "cheat", "scores", "credits"].forEach(id => io.observe(document.getElementById(id)));
+        new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.remove("on")); }), { rootMargin: "-45% 0px -50% 0px" }).observe(document.getElementById("start"));
+    }
+
+    PF.onLive(live => {
+        if (!live) return;
+        document.querySelectorAll(".live-label").forEach(el => el.textContent = "LIVE NOW");
+    });
+})();
+</script>
+
+<script>
+/* ===== רקע שקיעת רטרו: נבנה פעם אחת, כל התנועה ב-CSS ===== */
+(function () {
+    var hero = document.getElementById("start");
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var html = '<div class="bg sun-wrap" aria-hidden="true"><div class="sun-glow"></div><div class="sun"><div class="sun-cuts"></div></div></div>' +
+        '<svg class="bg mountains far" aria-hidden="true"></svg><svg class="bg mountains" aria-hidden="true"></svg><div class="bg floor" aria-hidden="true"></div>';
+    /* עננים: ערימות מלבנים בגווני ורוד-כתום */
+    var clouds = [[12, "9%", 70, -10, "#7a2a3a", "#4a1426"], [8, "20%", 95, -60, "#a8402a", "#6a1f22"], [16, "33%", 120, -30, "#c85a2a", "#8a2a1a"], [6, "15%", 80, -45, "#8a3040", "#5a1a2a"]];
+    clouds.forEach(function (c) {
+        var w = c[0], body = "", px = 8;
+        body += '<rect x="' + 2 * px + '" y="0" width="' + (w - 4) * px + '" height="8" fill="' + c[4] + '"/>';
+        body += '<rect x="0" y="8" width="' + w * px + '" height="8" fill="' + c[4] + '"/>';
+        body += '<rect x="' + px + '" y="16" width="' + (w - 2) * px + '" height="8" fill="' + c[5] + '"/>';
+        body += '<rect x="' + Math.round(w / 3) * px + '" y="-8" width="' + Math.round(w / 3) * px + '" height="8" fill="' + c[4] + '"/>';
+        html += '<svg class="bg cloud" aria-hidden="true" viewBox="0 -8 ' + w * px + ' 32" width="' + w * px + '" height="32" style="top:' + c[1] + ';animation-duration:' + c[2] + 's;animation-delay:' + c[3] + 's">' + body + '</svg>';
+    });
+    /* כוכבים קטנים בחלק העליון של השמיים */
+    function starShadow(n) {
+        var a = [];
+        for (var i = 0; i < n; i++) a.push((Math.random() * 100).toFixed(1) + "vw " + Math.round(Math.random() * hero.offsetHeight * 0.45) + "px 0 " + (Math.random() < 0.3 ? "1px " : "0 ") + (Math.random() < 0.5 ? "#ffde6a" : "#fff6cf"));
+        return a.join(",");
+    }
+    html += '<i class="bg sky-stars" aria-hidden="true" style="box-shadow:' + starShadow(35) + '"></i><i class="bg sky-stars b" aria-hidden="true" style="box-shadow:' + starShadow(35) + '"></i>';
+    if (!reduce) html += '<svg class="bg birds" viewBox="0 0 46 14" aria-hidden="true"><g fill="#1a0508">' +
+        '<rect x="0" y="4" width="4" height="2"/><rect x="4" y="6" width="4" height="2"/><rect x="8" y="4" width="4" height="2"/>' +
+        '<rect class="up" x="0" y="2" width="4" height="2"/><rect class="up" x="8" y="2" width="4" height="2"/>' +
+        '<rect x="22" y="10" width="4" height="2"/><rect x="26" y="12" width="4" height="2"/><rect x="30" y="10" width="4" height="2"/>' +
+        '<rect x="34" y="0" width="4" height="2"/><rect x="38" y="2" width="4" height="2"/><rect x="42" y="0" width="4" height="2"/></g></svg>';
+    if (!reduce) {
+        for (var i = 0; i < 12; i++)
+            html += '<i class="bg spark" aria-hidden="true" style="left:' + (4 + Math.random() * 92).toFixed(1) + '%;--dx:' + Math.round(Math.random() * 60 - 30) + 'px;animation-duration:' + (5 + Math.random() * 5).toFixed(1) + 's;animation-delay:-' + (Math.random() * 9).toFixed(1) + 's"></i>';
+        html += '<i class="bg shoot" aria-hidden="true" style="top:9%;right:6%"></i><i class="bg shoot" aria-hidden="true" style="top:22%;right:-4%;animation-delay:4.5s;animation-duration:11s"></i>';
+    }
+    hero.insertAdjacentHTML("afterbegin", html);
+
+    /* הרים: קו רכסים מדורג בפיקסלים עם קו אור אדום-כתום בראש */
+    var mtFar = hero.querySelector(".mountains.far"), floor = hero.querySelector(".floor");
+    var mt = hero.querySelector(".mountains:not(.far)");
+    function drawMountains() { drawRange(mtFar, 19, 1.25, "#5a1622", "#b8483a", 0.55); drawRange(mt, 5, 0.75, "#3a0c07", "#e8361e", 1); }
+    function drawRange(mt, seed, slope, body, rim, scale) {
+        var W = Math.ceil(hero.clientWidth / 8) * 8, H = 110, px = 8, r = "";
+        function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+        var peaks = [];
+        for (var x = -80; x < W + 80; x += 90 + rnd() * 80) peaks.push([x, (30 + rnd() * 60) * (scale < 1 ? 1.2 : 1)]);
+        function height(x) { var h = 0; peaks.forEach(function (p) { h = Math.max(h, p[1] - Math.abs(x - p[0]) * (scale < 1 ? 0.55 : slope)); }); return Math.max(8, h); }
+        for (var gx = 0; gx < W; gx += px) {
+            var h = Math.round(height(gx + 4) / px) * px;
+            r += '<rect x="' + gx + '" y="' + (H - h) + '" width="' + px + '" height="' + h + '" fill="' + body + '"/>';
+            r += '<rect x="' + gx + '" y="' + (H - h) + '" width="' + px + '" height="' + px + '" fill="' + (scale < 1 ? rim : (gx % 24 ? rim : "#ff6a2b")) + '"/>';
+        }
+        mt.setAttribute("viewBox", "0 0 " + W + " " + H); mt.innerHTML = r;
+        /* ההרים יושבים בדיוק על קו האופק של הרצפה */
+        var horizon = floor.getBoundingClientRect().top - hero.getBoundingClientRect().top;
+        mt.style.top = (horizon - H + 2) + "px";
+        hero.style.setProperty("--hz", horizon + "px");
+    }
+    drawMountains();
+    addEventListener("resize", drawMountains);
+
+    /* השמש שוקעת לאט מאחורי ההרים כשגוללים למטה */
+    var sun = hero.querySelector(".sun-wrap"), pending = false;
+    if (!reduce) addEventListener("scroll", function () {
+        if (pending) return; pending = true;
+        requestAnimationFrame(function () {
+            pending = false;
+            var y = Math.min(scrollY, hero.offsetHeight);
+            sun.style.transform = "translateY(" + (y * 0.45).toFixed(1) + "px)";
+        });
+    }, { passive: true });
+
+    /* כוכבי פיקסל בצדדים לאורך כל העמוד */
+    var h = document.documentElement.scrollHeight, top0 = hero.offsetHeight, cls = ["", "o", "r"];
+    for (var k = 0; k < 24; k++) {
+        var st = document.createElement("i"); st.className = "star " + cls[k % 3]; st.setAttribute("aria-hidden", "true");
+        st.style.left = (k % 2 ? 2 + Math.random() * 9 : 89 + Math.random() * 8).toFixed(1) + "%";
+        st.style.top = (top0 + Math.random() * (h - top0 - 120)).toFixed(0) + "px";
+        st.style.animationDelay = (-Math.random() * 2.6).toFixed(1) + "s";
+        document.body.appendChild(st);
+    }
+    document.body.style.position = "relative";
+})();
+</script>
+
+<script>
+/* ===== רקעים לאזורים: נבנים פעם אחת, אנימציה רק כשהאזור במסך ===== */
+(function () {
+    var R = Math.random;
+    function scene(id, cls, html) {
+        var sec = document.getElementById(id), d = document.createElement("div");
+        d.className = "scene " + cls; d.setAttribute("aria-hidden", "true"); d.innerHTML = html;
+        sec.prepend(d); return d;
+    }
+    var vw = Math.max(document.documentElement.clientWidth, 360);
+
+    /* --- עיר --- */
+    var W = Math.ceil(vw / 8) * 8, H = 230, r = "";
+    [[0.55, "#3a0f1e", 0.25], [1, "#14040a", 0.35]].forEach(function (layer, li) {
+        var x = 0;
+        while (x < W) {
+            var bw = (5 + Math.floor(R() * 9)) * 8, bh = Math.round((50 + R() * 150) * layer[0] / 8) * 8 + (li ? 0 : 60);
+            r += '<rect x="' + x + '" y="' + (H - bh) + '" width="' + bw + '" height="' + bh + '" fill="' + layer[1] + '"/>';
+            if (li) for (var wy = H - bh + 12; wy < H - 12; wy += 16) for (var wx = x + 8; wx < x + bw - 8; wx += 14)
+                if (R() < layer[2]) r += '<rect class="' + (R() < 0.25 ? "w" : "") + '" x="' + wx + '" y="' + wy + '" width="6" height="8" fill="' + (R() < 0.7 ? "#ffcc33" : "#ff9900") + '"' + (R() < 0.25 ? ' style="animation-delay:-' + (R() * 6).toFixed(1) + 's"' : "") + '/>';
+            x += bw + (li ? 0 : 16);
+        }
+    });
+    scene("levels", "scene-city", '<i class="moon"></i><svg class="city" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMax slice">' + r + '</svg>');
+
+    /* --- פנסים --- */
+    var n = vw < 700 ? 5 : 9, lan = '<svg class="rope" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 4 Q50 24 100 4" stroke="#8a5600" stroke-width="0.6" fill="none" vector-effect="non-scaling-stroke"/></svg>';
+    for (var i = 0; i < n; i++) {
+        var lx = (i + 0.5) / n * 100, sag = Math.sin(lx / 100 * Math.PI) * 18, col = i % 3 === 1 ? "#ff9900" : "#e8361e";
+        lan += '<svg class="lantern" viewBox="0 0 14 22" style="left:calc(' + lx.toFixed(1) + '% - 11px);top:' + (4 + sag * 0.6).toFixed(0) + 'px;animation-delay:-' + (R() * 3).toFixed(1) + 's">' +
+            '<rect x="6" y="0" width="2" height="4" fill="#8a5600"/><rect x="3" y="4" width="8" height="2" fill="#ffcc33"/>' +
+            '<rect x="1" y="6" width="12" height="10" fill="' + col + '"/><rect x="3" y="8" width="8" height="6" fill="#ffde6a" opacity="0.75"/>' +
+            '<rect x="3" y="16" width="8" height="2" fill="#ffcc33"/><rect x="6" y="18" width="2" height="4" fill="#ffcc33"/></svg>';
+    }
+    for (var g = 0; g < 14; g++) lan += '<i class="glint" style="left:' + (R() * 100).toFixed(1) + '%;bottom:' + (R() * 30).toFixed(0) + '%;animation-delay:-' + (R() * 6).toFixed(1) + 's;animation-duration:' + (5 + R() * 4).toFixed(1) + 's"></i>';
+    scene("cheat", "scene-lanterns", lan);
+
+    /* --- מטבעות --- */
+    var coin = '<svg viewBox="0 0 8 8"><rect x="2" y="0" width="4" height="8" fill="#b8860b"/><rect x="0" y="2" width="8" height="4" fill="#b8860b"/><rect x="1" y="1" width="6" height="6" fill="#ffcc33"/><rect x="3" y="2" width="2" height="4" fill="#b8860b"/><rect x="2" y="1" width="2" height="1" fill="#fff6cf"/></svg>';
+    var cs = '<i class="spot" style="left:0"></i><i class="spot" style="right:0"></i>';
+    for (var c = 0; c < (vw < 700 ? 10 : 22); c++)
+        cs += '<i class="coin" style="left:' + (R() * 100).toFixed(1) + '%;top:' + (15 + R() * 70).toFixed(0) + '%;animation-duration:' + (6 + R() * 6).toFixed(1) + 's;animation-delay:-' + (R() * 12).toFixed(1) + 's">' + coin + '</i>';
+    scene("scores", "scene-coins", cs);
+
+    /* --- זיקוקים --- */
+    var cols = ["#ffcc33", "#ff9900", "#e8361e", "#fff6cf", "#ff6a2b"], fw = "";
+    for (var b = 0; b < (vw < 700 ? 3 : 6); b++) {
+        var c1 = cols[b % cols.length], c2 = cols[(b + 2) % cols.length], sh = [], rad = 50 + R() * 40;
+        for (var k = 0; k < 18; k++) {
+            var a = k / 18 * Math.PI * 2;
+            sh.push(Math.round(Math.cos(a) * rad / 4) * 4 + "px " + Math.round(Math.sin(a) * rad / 4) * 4 + "px 0 " + (k % 2 ? c1 : c2));
+            sh.push(Math.round(Math.cos(a) * rad * 0.55 / 4) * 4 + "px " + Math.round(Math.sin(a) * rad * 0.55 / 4) * 4 + "px 0 " + c1);
+        }
+        fw += '<i class="burst" style="left:' + (8 + R() * 84).toFixed(1) + '%;top:' + (12 + R() * 40).toFixed(0) + '%;box-shadow:' + sh.join(",") + ';animation-delay:-' + (R() * 3.2).toFixed(1) + 's;animation-duration:' + (2.8 + R() * 1.6).toFixed(1) + 's"></i>';
+    }
+    var st = [];
+    for (var t = 0; t < 60; t++) st.push((R() * 100).toFixed(1) + "vw " + Math.round(R() * 900) + "px 0 " + (R() < 0.5 ? "#ffde6a" : "#fff6cf"));
+    fw += '<i class="tiny" style="box-shadow:' + st.join(",") + '"></i>';
+    scene("credits", "scene-fireworks", fw);
+
+    /* אנימציה רצה רק באזור שעל המסך */
+    if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("play", e.isIntersecting); }); });
+        document.querySelectorAll(".scene").forEach(function (el) { io.observe(el); });
+    } else document.querySelectorAll(".scene").forEach(function (el) { el.classList.add("play"); });
+})();
+</script>
 </body>
 </html>
