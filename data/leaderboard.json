@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T17:19:59.423Z",
+  "generatedAt": "2026-12-19T20:27:28.178Z",
   "period": "2026-12",
   "code": "PF5",
   "monthlyReward": 2500,
@@ -21,7 +21,7 @@
     },
     {
       "name": "M*N",
-      "wagered": 9051,
+      "wagered": 9061,
       "avatar": "https://avatars.fastly.steamstatic.com/ae408686d27b730245054a77aee9e975a21b9534_full.jpg"
     },
     {
@@ -36,12 +36,12 @@
     },
     {
       "name": "l****s",
-      "wagered": 7299,
-      "avatar": "https://avatars.akamai.steamstatic.com/50767cea96889a121066ed45c098873cb258f8f3_full.jpg"
+      "wagered": 7305,
+      "avatar": "https://avatars.fastly.steamstatic.com/50767cea96889a121066ed45c098873cb258f8f3_full.jpg"
     },
     {
       "name": "T****d",
-      "wagered": 5879,
+      "wagered": 5880,
       "avatar": "https://avatars.fastly.steamstatic.com/8378f2062af5c85043aaad07c4eaa46767969e26_full.jpg"
     },
     {
@@ -66,8 +66,8 @@
     },
     {
       "name": "k****y",
-      "wagered": 2909,
-      "avatar": "https://avatars.akamai.steamstatic.com/2aa11d28f73be157f51c983f9dba87a07819f36a_full.jpg"
+      "wagered": 2988,
+      "avatar": "https://avatars.fastly.steamstatic.com/2aa11d28f73be157f51c983f9dba87a07819f36a_full.jpg"
     }
   ]
 }
