@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T23:59:15.986Z",
+  "generatedAt": "2026-12-21T00:04:48.859Z",
   "lifetime": [
     {
       "username": "MasterPop568",
@@ -42,46 +42,5 @@
       "quantity": 17500
     }
   ],
-  "weekly": [
-    {
-      "username": "MasterPop568",
-      "quantity": 54500
-    },
-    {
-      "username": "eliyahuasis",
-      "quantity": 3500
-    },
-    {
-      "username": "AVIathol",
-      "quantity": 3500
-    },
-    {
-      "username": "FirefoxOG",
-      "quantity": 2500
-    },
-    {
-      "username": "BroKoLi013",
-      "quantity": 1500
-    },
-    {
-      "username": "Yoav1",
-      "quantity": 1000
-    },
-    {
-      "username": "NadavAck",
-      "quantity": 1000
-    },
-    {
-      "username": "ShmolikGayMin",
-      "quantity": 1000
-    },
-    {
-      "username": "Storm_q0",
-      "quantity": 500
-    },
-    {
-      "username": "HotK477",
-      "quantity": 500
-    }
-  ]
+  "weekly": []
 }
