@@ -77,7 +77,10 @@ jobs:
               exit 0
             fi
             echo "Push rejected on attempt $attempt, rebasing on latest main..."
-            git pull --rebase --autostash origin main
+            # -X theirs: if another run already updated the same snapshot file (e.g. a run that
+            # waited in the queue and checked out an older commit), keep the data this run just
+            # fetched - it is the newest. ("theirs" = the commit being replayed during a rebase.)
+            git pull --rebase --autostash -X theirs origin main
           done
           echo "Failed to push after 5 attempts"
           exit 1
