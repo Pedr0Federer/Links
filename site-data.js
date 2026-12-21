@@ -168,12 +168,17 @@
     function watchLeaderboard(render) { watchers.push(() => refreshLeaderboard(render)); refreshLeaderboard(render).catch(() => {}); startPolling(); }
     function watchDonors(render) { watchers.push(() => refreshDonors(render)); refreshDonors(render).catch(() => {}); startPolling(); }
 
-    /* סטטוס שידור */
-    function onLive(cb) {
-        json("https://kick.com/api/v2/channels/pedrofederer", 6000)
-            .then(d => cb(!!(d && d.livestream)))
-            .catch(() => cb(false));
+    /* ===== סטטוס שידור ב-Kick: אותו מנגנון שליפה (ישיר + פרוקסי) כמו טבלת הגיפטרים =====
+       מתעדכן יחד עם שאר הנתונים (כל 60 שניות ובחזרה לטאב). cb מקבל true (בלייב),
+       false (לא בלייב) או null (לא ידוע - השירות לא זמין / תשובה לא תקינה). מחשיבים
+       תשובה כתקינה רק אם יש בה את השדה livestream, כדי לא להציג סטטוס שגוי. */
+    const LIVE_URL = "https://kick.com/api/v2/channels/pedrofederer";
+    async function refreshLive(cb) {
+        const d = await fetchJsonWithProxyFallback(LIVE_URL + "?t=" + Date.now());
+        if (d && typeof d === "object" && "livestream" in d) cb(!!(d.livestream && d.livestream.is_live !== false));
+        else cb(null);
     }
+    function onLive(cb) { watchers.push(() => refreshLive(cb)); refreshLive(cb).catch(() => cb(null)); startPolling(); }
 
     /* ספירה לאחור לסוף החודש (כמו באתר) */
     function countdown(cb) {

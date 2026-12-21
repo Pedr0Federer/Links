@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#140604">
+<script>/* הגדרות נגישות שהמבקר בחר בעבר (אם בחר) - לפני הציור הראשון, בלי הבהוב */
+try { (function () { var a = JSON.parse(localStorage.getItem("pf_a11y") || "{}"), c = document.documentElement.classList;
+    if (a.spacing === true) { a.letter = a.word = a.line = true; }
+    if (a.text > 0 && a.text < 4) c.add("a11y-text-" + a.text);
+    ["contrast", "light", "mono", "sathi", "satlo", "letter", "word", "line", "bigh", "font", "guide", "mask", "links", "hlh", "focus", "cursor", "noimg", "still"].forEach(function (k) { if (a[k] === true) c.add("a11y-" + k); }); })(); } catch (e) {}</script>
 <title>PedroFederer | Official Links</title>
 <link rel="icon" type="image/png" href="assets/images/favicon-circle-64.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-circle-32.png">
@@ -39,7 +44,7 @@
     --hud-h: 58px;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 64px; }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 64px; scroll-padding-bottom: calc(var(--hud-h) + 16px); }
 body {
     font-family: var(--body);
     color: var(--ivory);
@@ -86,6 +91,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .topnav nav a:hover, .topnav nav a:focus-visible { color: var(--gold-hi); }
 .topnav nav a.on { background: var(--gold); color: #120a00; box-shadow: 3px 3px 0 #8a5600; }
+/* בטקסט מוגדל: הסרגל נגלל לרוחב במקום להיחתך (בגודל רגיל אין שינוי) */
+.topnav nav { min-width: 0; padding: 4px; overflow-x: auto; scrollbar-width: none; }
+.topnav nav::-webkit-scrollbar { display: none; }
 
 /* ================= מסך פתיחה ================= */
 .title-screen {
@@ -128,9 +136,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .level .ic { width: 56px; height: 56px; display: grid; place-items: center; }
 .level .ic img { filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.45)); }
 .level .ic img { width: 40px; height: 40px; object-fit: contain; }
-.level b { display: block; margin-bottom: 8px; font-family: var(--pixel); font-weight: 400; font-size: 16px; line-height: 1.25; letter-spacing: 0.08em; direction: ltr; text-align: right; color: var(--ivory); }
+.level b { display: block; margin-bottom: 8px; font-family: var(--pixel); font-weight: 400; font-size: 1rem; line-height: 1.25; letter-spacing: 0.08em; direction: ltr; text-align: right; color: var(--ivory); }
 .level small { color: var(--muted); font-size: 0.95rem; font-weight: 600; }
 .level .go { font-family: var(--pixel); font-size: 0.8rem; color: var(--gold); }
+.level > span:nth-child(2) { min-width: 0; }
+.level b, .level small { overflow-wrap: anywhere; }
 .level .go::before { content: "▶ "; }
 /* כל אזור במסגרת בצבע אחר מהלוגו: צהוב, כתום, אדום */
 .cheat.frame { --fc: var(--amber); }
@@ -139,6 +149,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .level:hover .go, .level:focus-visible .go { animation: blink 0.5s steps(1) infinite; }
 .level.boss { box-shadow: 0 -4px 0 0 var(--kick), 0 4px 0 0 var(--kick), -4px 0 0 0 var(--kick), 4px 0 0 0 var(--kick), 8px 8px 0 4px rgba(0, 0, 0, 0.5); }
 .level.boss .go { color: var(--kick); }
+/* סטטוס שידור: נקודה מהבהבת בירוק כשבלייב, כבויה כשלא */
+.level small bdi { unicode-bidi: isolate; }
+.live { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-family: var(--pixel); font-size: 0.6rem; line-height: 1; color: var(--muted); direction: ltr; justify-content: flex-end; }
+.live[hidden] { display: none; }
+.live .dot { width: 10px; height: 10px; background: #4a3a30; box-shadow: 0 0 0 2px #000; }
+.live.on { color: var(--kick); }
+.live.on .dot { background: var(--kick); box-shadow: 0 0 0 2px #000, 0 0 8px var(--kick); animation: blink 1s steps(1) infinite; }
 .tag { display: inline-block; margin-inline-start: 8px; padding: 2px 6px; background: var(--kick); color: #000; font-size: 0.7rem; font-weight: 800; vertical-align: middle; }
 
 /* ================= צ'יט קוד ================= */
@@ -195,12 +212,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hs-table tr:nth-child(n+4) td { color: var(--ivory); }
 .age {
     display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
-    padding: 10px 12px; background: var(--red); color: #fff;
+    padding: 10px 12px; background: #c42a14; color: #fff;
     font-weight: 900; font-size: 1rem; line-height: 1.3;
 }
 .age-badge {
     flex-shrink: 0; display: grid; place-items: center; width: 54px; height: 54px;
-    background: #fff; color: var(--red);
+    background: #fff; color: #c42a14;
     font-family: var(--pixel); font-size: 0.95rem;
 }
 
@@ -228,6 +245,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .switch button[aria-pressed="true"] { color: #120a00; background: var(--gold); box-shadow: none; }
 
 footer { padding: 30px 14px; text-align: center; font-size: 0.75rem; color: var(--muted); }
+.foot-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 14px; }
+.foot-links a { padding: 6px 2px; font-size: 0.9rem; font-weight: 600; color: var(--ivory); text-decoration: underline; text-decoration-color: rgba(255, 204, 51, 0.5); text-underline-offset: 4px; }
+.foot-links a:hover, .foot-links a:focus-visible { color: var(--gold-hi); text-decoration-color: currentColor; }
 
 /* ================= HUD תחתון: הנמר רץ לאורך השלב ================= */
 .hud {
@@ -270,8 +290,10 @@ footer { padding: 30px 14px; text-align: center; font-size: 0.75rem; color: var(
     .level.boss { grid-column: 1 / -1; grid-template-columns: 96px 1fr auto; padding: 26px 34px; }
     .level.boss .ic { width: 96px; height: 96px; }
     .level.boss .ic img { width: 76px; height: 76px; }
-    .level.boss b { font-size: 40px; letter-spacing: 0.16em; margin-bottom: 14px; }
+    .level.boss b { font-size: 2.5rem; letter-spacing: 0.16em; margin-bottom: 14px; }
     .level.boss small { font-size: 1.15rem; }
+    .level.boss .live { margin-top: 14px; font-size: 0.8rem; }
+    .level.boss .live .dot { width: 14px; height: 14px; }
     .level.boss .go { font-size: 1.1rem; }
     .level:not(.boss) { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 28px 14px 22px; gap: 16px; }
     .level:not(.boss) .ic { width: 84px; height: 84px; }
@@ -292,11 +314,17 @@ footer { padding: 30px 14px; text-align: center; font-size: 0.75rem; color: var(
     .cheat a { grid-column: 3; grid-row: 2; justify-self: end; margin: 0; padding: 16px 26px; font-size: 1.1rem; }
 
     /* לידרבורד: מימין איך נכנסים, משמאל הטבלה */
-    .hs { display: grid; grid-template-columns: minmax(340px, 420px) 1fr; grid-template-rows: auto auto 1fr; gap: 16px 40px; padding: 30px; align-items: start; }
+    /* העמודה הימנית ממלאת את כל גובה המסגרת: כרטיס ההצטרפות גדל ותופס את המקום הפנוי,
+       והקופסאות של הפרסים והטיימר יושבות בתחתית - בקו אחד עם סוף הטבלה */
+    .hs { display: grid; grid-template-columns: minmax(340px, 420px) 1fr; grid-template-rows: auto 1fr auto; gap: 16px 40px; padding: 30px; align-items: stretch; }
     .hs .age { grid-column: 1; grid-row: 1; margin: 0; }
-    .hs .join { grid-column: 1; grid-row: 2; margin: 0; }
+    .hs .join { grid-column: 1; grid-row: 2; margin: 0; align-content: center; gap: 10px 16px; padding: 22px 20px; }
+    .hs .join img { width: 72px; height: 72px; }
+    .hs .join b { font-size: 1.2rem; }
+    .hs .join .join-code { margin-top: 18px; padding: 16px 30px; font-size: 2rem; }
     .hs .hs-stats { grid-column: 1; grid-row: 3; margin: 0; }
-    .hs-table { grid-column: 2; grid-row: 1 / span 3; }
+    .hs .hs-stats div { display: grid; align-content: center; padding: 16px 10px; }
+    .hs-table { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
     .hs-table th { font-size: 0.7rem; }
     .hs-table td { padding: 14px 10px; font-size: 0.85rem; }
     .hs-table td.n { font-size: 1.1rem; }
@@ -312,6 +340,7 @@ footer { padding: 30px 14px; text-align: center; font-size: 0.75rem; color: var(
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
 }
 
 /* ================= רקע: שקיעת רטרו חיה ================= */
@@ -457,9 +486,227 @@ main, footer { position: relative; z-index: 1; }
 .scene-fireworks .burst { width: 4px; height: 4px; animation: burst 3.2s ease-out infinite; }
 @keyframes burst { 0% { transform: scale(0.1); opacity: 0; } 8% { opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
 .scene-fireworks .tiny { left: 0; top: 0; width: 2px; height: 2px; animation: twinkle 3s steps(2) infinite; }
+
+/* ================= נגישות ================= */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* דילוג לתוכן: מוסתר עד שמגיעים אליו במקלדת */
+.skip { position: fixed; top: 8px; right: 8px; z-index: 200; padding: 12px 18px; background: var(--gold); color: #120a00; font-weight: 800; box-shadow: 4px 4px 0 #8a5600; translate: 0 -200%; }
+.skip:focus { translate: 0 0; }
+main:focus { outline: none; }
+
+/* כפתור הנגישות: יושב בתוך הפס התחתון (HUD) ולכן אף פעם לא מסתיר תוכן */
+.hud { padding-left: 70px; }
+.a11y-btn {
+    position: fixed; z-index: 90; left: calc(env(safe-area-inset-left) + 5px); bottom: calc(env(safe-area-inset-bottom) + 5px);
+    width: 44px; height: 44px; display: grid; place-items: center;
+    background: var(--gold); color: #120a00;
+    box-shadow: 0 0 0 3px #000, 0 0 0 5px var(--amber);
+}
+.a11y-btn svg { width: 28px; height: 28px; shape-rendering: crispEdges; }
+.a11y-btn:hover { background: var(--gold-hi); }
+.a11y-btn:focus-visible { outline: 3px solid var(--ivory); outline-offset: 6px; }
+.a11y-btn[aria-expanded="true"] { background: var(--ivory); }
+
+/* חלונות: תפריט הנגישות, הצהרת נגישות, מדיניות פרטיות */
+dialog.pf-dlg {
+    --fc: var(--gold);
+    border: 0; padding: 0; color: var(--ivory); background: var(--screen-2);
+    max-height: calc(100svh - 40px);
+    box-shadow: 0 -4px 0 0 var(--fc), 0 4px 0 0 var(--fc), -4px 0 0 0 var(--fc), 4px 0 0 0 var(--fc), 0 0 0 4px #000, 10px 10px 0 4px rgba(0, 0, 0, 0.6);
+    overflow: visible;
+}
+dialog.pf-dlg[open] { display: flex; flex-direction: column; }
+dialog.pf-dlg::backdrop { background: rgba(8, 2, 1, 0.78); }
+.dlg-head { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #000; border-bottom: 3px solid var(--fc); }
+.dlg-head h2 { font-family: var(--he); font-weight: 900; font-size: 1.35rem; line-height: 1.2; color: var(--gold-hi); text-shadow: 2px 2px 0 #8a5600; }
+.dlg-x { flex-shrink: 0; width: 44px; height: 44px; display: grid; place-items: center; font-family: var(--pixel); font-size: 0.9rem; color: var(--gold); box-shadow: inset 0 0 0 2px var(--gold); }
+.dlg-x:hover, .dlg-x:focus-visible { background: var(--gold); color: #120a00; }
+.dlg-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 18px 22px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* תפריט הנגישות: נפתח מעל הכפתור, בקטגוריות */
+dialog.a11y-panel {
+    width: min(460px, calc(100% - 24px)); max-height: calc(100svh - var(--hud-h) - env(safe-area-inset-bottom) - 36px);
+    margin: auto auto calc(var(--hud-h) + env(safe-area-inset-bottom) + 14px) 14px;
+}
+.a11y-cat { display: flex; align-items: center; gap: 10px; margin: 18px 0 10px; font-family: var(--he); font-weight: 800; font-size: 0.95rem; color: var(--leaf); }
+.a11y-cat::after { content: ""; flex: 1; border-top: 3px dotted rgba(255, 106, 43, 0.45); }
+.a11y-cat:first-child { margin-top: 0; }
+.a11y-size { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 8px; margin-bottom: 10px; padding: 8px 12px; background: rgba(0, 0, 0, 0.35); }
+.a11y-size > span { font-weight: 800; }
+.a11y-size button { width: 44px; height: 44px; font-family: var(--pixel); font-size: 0.8rem; color: var(--gold); box-shadow: inset 0 0 0 2px var(--gold); direction: ltr; }
+.a11y-size button:hover, .a11y-size button:focus-visible { background: var(--gold); color: #120a00; }
+.a11y-size button:disabled { opacity: 0.35; cursor: default; background: none; color: var(--gold); }
+.a11y-size output { min-width: 4.2em; text-align: center; font-family: var(--pixel); font-size: 0.7rem; color: var(--ivory); direction: ltr; }
+.a11y-note { margin: -2px 0 10px; font-size: 0.85rem; line-height: 1.5; color: var(--muted); }
+.a11y-profs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.a11y-prof {
+    display: grid; grid-template-columns: auto 1fr; align-content: start; gap: 4px 10px; padding: 10px 12px;
+    text-align: right; background: rgba(0, 0, 0, 0.35); box-shadow: inset 0 0 0 2px rgba(255, 204, 51, 0.45);
+}
+.a11y-prof::before { content: ""; grid-row: span 2; align-self: start; margin-top: 3px; width: 16px; height: 16px; box-shadow: inset 0 0 0 3px var(--gold); }
+.a11y-prof b { font-weight: 900; font-size: 0.98rem; line-height: 1.3; color: var(--gold-hi); }
+.a11y-prof small { font-size: 0.78rem; line-height: 1.45; color: var(--muted); }
+.a11y-prof:hover, .a11y-prof:focus-visible { box-shadow: inset 0 0 0 2px var(--gold); background: rgba(255, 204, 51, 0.08); }
+.a11y-prof[aria-pressed="true"] { background: var(--gold); box-shadow: 4px 4px 0 #8a5600; }
+.a11y-prof[aria-pressed="true"]::before { background: #120a00; box-shadow: none; }
+.a11y-prof[aria-pressed="true"] b, .a11y-prof[aria-pressed="true"] small { color: #120a00; }
+@media (max-width: 480px) { .a11y-profs { grid-template-columns: 1fr; } }
+.a11y-light .a11y-prof { background: #fff; box-shadow: inset 0 0 0 2px #000; }
+.a11y-light .a11y-prof[aria-pressed="true"] { background: #000; box-shadow: none; }
+.a11y-light .a11y-prof[aria-pressed="true"] :is(b, small) { color: #fff; }
+.a11y-light .a11y-prof[aria-pressed="true"]::before { background: #fff; }
+.a11y-contrast .a11y-prof { background: #000; box-shadow: inset 0 0 0 2px #fff; }
+.a11y-contrast .a11y-prof[aria-pressed="true"] { background: var(--gold); box-shadow: none; }
+.a11y-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.a11y-opt {
+    display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px;
+    text-align: right; font-weight: 800; font-size: 0.92rem; line-height: 1.25;
+    background: rgba(0, 0, 0, 0.35); box-shadow: inset 0 0 0 2px rgba(255, 246, 207, 0.25);
+}
+.a11y-opt::before { content: ""; flex-shrink: 0; width: 16px; height: 16px; box-shadow: inset 0 0 0 3px var(--muted); }
+.a11y-opt[data-group]::before { border-radius: 50%; }
+.a11y-opt:hover, .a11y-opt:focus-visible { box-shadow: inset 0 0 0 2px var(--gold); }
+.a11y-opt[aria-pressed="true"] { color: #120a00; background: var(--gold); box-shadow: none; }
+.a11y-opt[aria-pressed="true"]::before { background: #120a00; box-shadow: none; }
+@media not (any-pointer: fine) { .a11y-opt[data-opt="cursor"] { display: none; } }
+.a11y-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 18px; padding-top: 14px; border-top: 3px dotted rgba(255, 204, 51, 0.3); }
+.a11y-reset { padding: 12px 16px; font-weight: 800; color: #fff; background: #c42a14; box-shadow: 4px 4px 0 #5a1208; }
+.a11y-reset:active { translate: 4px 4px; box-shadow: none; }
+.a11y-close { padding: 12px 16px; font-weight: 800; color: var(--gold); box-shadow: inset 0 0 0 2px var(--gold); }
+.a11y-close:hover, .a11y-close:focus-visible { background: var(--gold); color: #120a00; }
+.a11y-foot a { margin-inline-start: auto; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 640px) {
+    dialog.a11y-panel { width: calc(100% - 16px); margin-inline: auto; max-height: calc(100svh - var(--hud-h) - env(safe-area-inset-bottom) - 24px); margin-bottom: calc(var(--hud-h) + env(safe-area-inset-bottom) + 8px); }
+    .a11y-opt { font-size: 0.86rem; padding: 8px 10px; gap: 8px; }
+}
+
+/* מסמכים: הצהרת נגישות ומדיניות פרטיות */
+dialog.doc { width: min(760px, calc(100% - 28px)); margin: auto; }
+.doc .dlg-body { font-size: 1rem; line-height: 1.75; }
+.doc .updated { margin-bottom: 14px; font-size: 0.9rem; color: var(--muted); }
+.doc h3 { margin: 22px 0 8px; font-weight: 900; font-size: 1.1rem; color: var(--gold); }
+.doc p, .doc ul { margin-bottom: 10px; }
+.doc ul { padding-inline-start: 22px; }
+.doc li { margin-bottom: 6px; }
+.doc li::marker { color: var(--leaf); }
+.doc a { color: var(--gold-hi); text-decoration: underline; text-underline-offset: 3px; }
+.doc code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; padding: 1px 5px; background: #000; color: var(--gold-hi); direction: ltr; unicode-bidi: isolate; }
+.doc .contact { padding: 12px 14px; background: rgba(0, 0, 0, 0.35); box-shadow: inset 0 0 0 2px rgba(255, 204, 51, 0.35); list-style: none; padding-inline-start: 14px; }
+
+/* מדריך קריאה ומיקוד קריאה: שכבות שעוקבות אחרי העכבר / האצבע / הפוקוס */
+.rg-bar, .rg-mask { display: none; position: fixed; left: 0; right: 0; z-index: 95; pointer-events: none; }
+.rg-bar { top: 0; height: 8px; background: var(--gold); box-shadow: 0 0 0 2px #000, 0 4px 0 2px rgba(0, 0, 0, 0.45); will-change: transform; }
+.rg-mask { background: rgba(0, 0, 0, 0.72); }
+.rg-mask.t { top: 0; }
+.rg-mask.b { bottom: 0; }
+html.a11y-guide .rg-bar, html.a11y-mask .rg-mask { display: block; }
+
+/* ===== ההתאמות שהמבקר בוחר (כברירת מחדל אף אחת לא פעילה) ===== */
+html.a11y-text-1 { font-size: 112.5%; }
+html.a11y-text-2 { font-size: 125%; }
+html.a11y-text-3 { font-size: 150%; }
+
+/* טקסט מוגדל/מרווח במסך צר: טבלת הלידרבורד נגללת לרוחב במקום לצאת מהמסגרת */
+@media (max-width: 1099px) {
+    html:is(.a11y-text-1, .a11y-text-2, .a11y-text-3, .a11y-letter, .a11y-word) .hs-table { display: block; overflow-x: auto; overscroll-behavior-x: contain; }
+    html:is(.a11y-text-1, .a11y-text-2, .a11y-text-3, .a11y-letter, .a11y-word) .hs-table td.n { max-width: none; width: auto; }
+}
+/* -- ניגודיות כהה: רקעים שחורים, טקסט לבן/צהוב, בלי שכבות קישוט -- */
+html.a11y-contrast { --muted: #ffffff; --ivory: #ffffff; --screen: #000; --screen-2: #000; --leaf: #ffcc33; }
+.a11y-contrast body { background: #000; }
+.a11y-contrast .title-screen { background: #000; }
+.a11y-contrast .age { background: #000; box-shadow: inset 0 0 0 3px #fff; }
+.a11y-contrast .age-badge { color: #000; }
+.a11y-contrast .hs-table tr:nth-child(n) td { color: #fff; }
+.a11y-contrast .hs-table tr:nth-child(1) td { color: var(--gold); }
+.a11y-contrast .hs-stats div, .a11y-contrast .a11y-opt, .a11y-contrast .a11y-size { background: #000; box-shadow: inset 0 0 0 2px #fff; }
+.a11y-contrast .a11y-opt[aria-pressed="true"] { background: var(--gold); box-shadow: none; }
+.a11y-contrast .credits-roll .rk { color: #fff; }
+.a11y-contrast .level:hover, .a11y-contrast .level:focus-visible { background: #222; }
+
+/* -- ניגודיות בהירה: רקע לבן, טקסט ומסגרות שחורים -- */
+html.a11y-light { --screen: #fff; --screen-2: #fff; --ivory: #000; --muted: #000; --gold: #000; --gold-hi: #000; --amber: #000; --leaf: #000; --red: #000; --kick: #1a6600; }
+.a11y-light body, .a11y-light .title-screen { background: #fff; }
+.a11y-light .topnav, .a11y-light .hud, .a11y-light .dlg-head { background: #fff; border-image: none; border-color: #000; }
+.a11y-light .topnav { border-bottom: 4px solid #000; }
+.a11y-light .hud { border-top: 4px solid #000; }
+.a11y-light .dlg-head { border-bottom-color: #000; }
+.a11y-light :is(.game-title, .stage-head h2, .dlg-head h2) { text-shadow: none; }
+.a11y-light :is(.topnav nav a.on, .cheat a, .join-code, .switch button[aria-pressed="true"], .a11y-opt[aria-pressed="true"], .skip, .dlg-x:hover, .dlg-x:focus-visible, .a11y-size button:hover, .a11y-size button:focus-visible, .a11y-close:hover, .a11y-close:focus-visible) { color: #fff; }
+.a11y-light .a11y-btn { color: #fff; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #000; }
+.a11y-light .a11y-btn[aria-expanded="true"] { background: #444; }
+.a11y-light .a11y-opt[aria-pressed="true"]::before { background: #fff; }
+.a11y-light :is(.cheat-input span, .sponsor, .join, .doc code) { background: #fff; color: #000; box-shadow: inset 0 0 0 3px #000; }
+.a11y-light :is(.hs-stats div, .a11y-opt, .a11y-size, .doc .contact) { background: #fff; box-shadow: inset 0 0 0 2px #000; }
+.a11y-light .a11y-opt[aria-pressed="true"] { background: #000; box-shadow: none; }
+.a11y-light .hs-table tr:nth-child(n) td, .a11y-light .credits-roll .rk { color: #000; }
+.a11y-light .hs-table tbody tr { border-bottom-color: rgba(0, 0, 0, 0.25); }
+.a11y-light .credits-roll .dots { border-bottom-color: rgba(0, 0, 0, 0.35); }
+.a11y-light .level:hover, .a11y-light .level:focus-visible { background: #eee; }
+.a11y-light .age { background: #c42a14; }
+.a11y-light .live .dot { background: #bbb; }
+.a11y-light .live.on .dot { background: var(--kick); }
+.a11y-light dialog.pf-dlg { box-shadow: 0 -4px 0 0 #000, 0 4px 0 0 #000, -4px 0 0 0 #000, 4px 0 0 0 #000, 0 0 0 4px #fff, 10px 10px 0 4px rgba(0, 0, 0, 0.35); }
+.a11y-light dialog.pf-dlg::backdrop { background: rgba(0, 0, 0, 0.6); }
+/* בשני מצבי הניגודיות: בלי רקעים מצוירים, פסי סריקה וכוכבים */
+:is(.a11y-contrast, .a11y-light) :is(.scene, .bg, .star) { display: none !important; }
+:is(.a11y-contrast, .a11y-light) body::before, :is(.a11y-contrast, .a11y-light) body::after { display: none !important; }
+
+/* -- צבע (על כל העמוד; אפשר לשלב עם ניגודיות) -- */
+html.a11y-mono { filter: grayscale(1); }
+html.a11y-sathi { filter: saturate(1.9); }
+html.a11y-satlo { filter: saturate(0.4); }
+
+/* -- טקסט -- */
+.a11y-letter :is(main, footer, dialog, .topnav) :is(p, span, small, td, th, b, a, li, h1, h2, h3, button, output, bdi) { letter-spacing: 0.12em !important; }
+.a11y-word :is(main, footer, dialog, .topnav) { word-spacing: 0.16em; }
+.a11y-line :is(main, footer, dialog) :is(p, span, small, td, b, li, a, button) { line-height: 1.8 !important; }
+.a11y-line :is(main, dialog) p { margin-bottom: 1em; }
+.a11y-line .credits-roll p { margin-bottom: 0; }
+.a11y-bigh .game-title { font-size: clamp(2.2rem, 11.5vw, 5.4rem); }
+.a11y-bigh .stage-head h2 { font-size: clamp(2.9rem, 13vw, 5rem); }
+.a11y-bigh .stage-head h2.en { font-size: clamp(1.7rem, 8vw, 3.6rem); }
+.a11y-bigh .credits-roll h3 { font-size: 1rem; }
+.a11y-bigh .dlg-head h2 { font-size: 1.65rem; }
+.a11y-bigh .doc h3 { font-size: 1.35rem; }
+.a11y-bigh .a11y-cat { font-size: 1.15rem; }
+/* גופן קריא: Rubik במקום גופן הפיקסלים, בגדלים מתאימים */
+html.a11y-font { --pixel: 'Rubik', system-ui, sans-serif; }
+.a11y-font .px, .a11y-font .game-title, .a11y-font .level b, .a11y-font .stage-head h2.en { font-weight: 900; letter-spacing: 0.02em; }
+.a11y-font .stage-head small, .a11y-font .hs-table th, .a11y-font .hud .lbl, .a11y-font .credits-roll .q small, .a11y-font .live { font-size: 0.85rem; font-weight: 800; }
+.a11y-font .hs-table td, .a11y-font .credits-roll .rk, .a11y-font .credits-roll .q, .a11y-font .hs-stats .v, .a11y-font .hs-stats .v.time, .a11y-font .switch button, .a11y-font .level .go, .a11y-font .hud .val, .a11y-font .press-start, .a11y-font .credits-roll h3, .a11y-font .credits-roll .thanks, .a11y-font .a11y-size output { font-size: 1rem; font-weight: 800; }
+
+/* -- קריאה וניווט -- */
+.a11y-links a { text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: 4px; outline: 2px dashed var(--gold-hi); outline-offset: 3px; }
+.a11y-links .level { outline: 3px dashed var(--kick); outline-offset: 6px; }
+.a11y-links a:focus-visible { outline: 3px solid var(--gold); }
+.a11y-hlh :is(main, dialog) :is(h1, h2, h3) { outline: 3px dashed var(--kick); outline-offset: 6px; }
+.a11y-hlh .stage-head h2, .a11y-hlh .game-title { background: rgba(0, 0, 0, 0.45); padding: 4px 10px; }
+.a11y-light.a11y-hlh .stage-head h2, .a11y-light.a11y-hlh .game-title { background: #eee; }
+/* הדגשת האלמנט הפעיל: מסגרת עבה וירוקה על מה שבפוקוס או מתחת לעכבר */
+.a11y-focus :focus-visible, .a11y-focus :focus-visible:hover { outline: 5px solid var(--kick) !important; outline-offset: 4px !important; }
+.a11y-focus :is(a, button):hover { outline: 4px solid var(--kick) !important; outline-offset: 4px !important; }
+.a11y-focus .level:focus-visible, .a11y-focus .level:hover { background: #3a0f0a; }
+.a11y-light.a11y-focus .level:focus-visible, .a11y-light.a11y-focus .level:hover { background: #eee; }
+
+/* -- תצוגה -- */
+.a11y-cursor, .a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 16 16'%3E%3Cpath d='M2 1v13l3.5-3.5 2.5 4.5 2-1-2.5-4.5H12z' fill='%23000000' stroke='%23ffffff' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3, auto !important; }
+.a11y-cursor :is(a, button, label, a *, button *) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 16 16'%3E%3Cpath d='M2 1v13l3.5-3.5 2.5 4.5 2-1-2.5-4.5H12z' fill='%23ffcc33' stroke='%23000000' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3, pointer !important; }
+.a11y-noimg :is(main, footer, .hud) img { visibility: hidden !important; }
+.a11y-noimg .hero-tiger { display: none; }
+.a11y-noimg :is(.scene, .bg, .star) { display: none !important; }
+.a11y-noimg body::before, .a11y-noimg body::after { display: none !important; }
+.a11y-noimg .title-screen { background: var(--screen); }
+/* עצירת אנימציות */
+.a11y-still, .a11y-still * { scroll-behavior: auto !important; }
+.a11y-still *, .a11y-still *::before, .a11y-still *::after { animation: none !important; transition: none !important; }
+.a11y-still .spark, .a11y-still .shoot, .a11y-still .birds, .a11y-still .cloud { display: none !important; }
+.a11y-still .level:hover { translate: none; }
 </style>
 </head>
 <body>
+
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
 
 <header class="topnav">
     <a class="home" href="#start" aria-label="לתחילת העמוד"><img src="assets/images/tiger-pixel.png" alt=""></a>
@@ -471,71 +718,225 @@ main, footer { position: relative; z-index: 1; }
     </nav>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
     <section class="title-screen" id="start">
         <img class="hero-tiger" src="assets/images/tiger-pixel.png" alt="הנמר של PedroFederer" width="300" height="300">
-        <h1 class="game-title px">PEDRO<br>FEDERER</h1>
-        <a class="press-start" href="#levels">PRESS START</a>
+        <h1 class="game-title px" lang="en">PEDRO <br>FEDERER</h1>
+        <a class="press-start" href="#levels" lang="en">PRESS START</a>
     </section>
 
     <section class="stage wrap" id="levels" data-coin="0">
-        <div class="stage-head"><small>WORLD 1</small><h2>בחר שלב</h2></div>
+        <div class="stage-head"><small lang="en">WORLD 1</small><h2>בחר שלב</h2></div>
         <div class="levels" id="levelList"></div>
     </section>
 
     <section class="stage wrap" id="cheat" data-coin="1">
-        <div class="stage-head"><small>SPONSOR</small><h2>צ'יט קוד</h2></div>
+        <div class="stage-head"><small lang="en">SPONSOR</small><h2>צ'יט קוד</h2></div>
         <div class="cheat frame">
             <div class="sponsor"><img src="assets/images/ky_logo.png" alt=""><span><b>בחסות כלבו יהודה</b></span></div>
             <p>מזינים את הקוד בקופה באתר כלבו יהודה ונהנים מ-17% הנחה</p>
-            <div class="cheat-input" id="cheatInput" aria-label="PF17"><span></span><span></span><span></span><span></span></div>
+            <div class="cheat-input" id="cheatInput" role="img" aria-label="קוד ההנחה: PF17"><span></span><span></span><span></span><span></span></div>
             <div class="cheat-ok" id="cheatOk" aria-live="polite"></div>
-            <a href="https://kolboyehuda.co.il/" target="_blank" rel="noopener">לקנייה באתר כלבו יהודה</a>
+            <a href="https://kolboyehuda.co.il/" target="_blank" rel="noopener">לקנייה באתר כלבו יהודה<span class="sr-only"> (נפתח בכרטיסייה חדשה)</span></a>
         </div>
     </section>
 
     <section class="stage wrap" id="scores" data-coin="2">
-        <div class="stage-head"><small>CSGOROLL LEADERBOARD</small><h2 class="en">HIGH SCORES</h2></div>
+        <div class="stage-head"><small lang="en">CSGOROLL LEADERBOARD</small><h2 class="en" lang="en">HIGH SCORES</h2></div>
         <div class="hs frame">
-            <div class="age"><span class="age-badge">18+</span><span>למבוגרים מגיל 18 ומעלה בלבד. שחקו באחריות.</span></div>
+            <div class="age"><span class="age-badge" aria-hidden="true">18+</span><span>למבוגרים מגיל 18 ומעלה בלבד. שחקו באחריות.</span></div>
             <div class="join">
-                <img src="assets/images/Roll.png" alt="CSGORoll">
+                <img src="assets/images/Roll.png" alt="">
                 <b>הלידרבורד החודשי של CSGORoll</b>
                 <span>נרשמים ומשחקים ב-CSGORoll עם הקוד:</span>
-                <span class="join-code" id="lbCode">PF5</span>
+                <span class="join-code" id="lbCode" lang="en">PF5</span>
             </div>
             <div class="hs-stats">
-                <div><span class="lbl">פרסים החודש</span><span class="v">🪙 <span id="lbReward">2,500</span></span></div>
-                <div><span class="lbl">מתאפס בעוד</span><span class="v time" id="time">--d --:--:--</span></div>
+                <div><span class="lbl">פרסים החודש</span><span class="v"><span aria-hidden="true">🪙 </span><span id="lbReward">2,500</span></span></div>
+                <div><span class="lbl">מתאפס בעוד</span><span class="v time" id="time" lang="en">--d --:--:--</span></div>
             </div>
-            <table class="hs-table">
-                <thead><tr><th>RNK</th><th>NAME</th><th>WAGER</th><th>PRIZE</th></tr></thead>
+            <table class="hs-table" lang="en">
+                <caption class="sr-only" lang="he">טבלת הלידרבורד החודשי של CSGORoll: מקום, שם, סכום הימורים ופרס</caption>
+                <thead><tr><th scope="col">RNK</th><th scope="col">NAME</th><th scope="col">WAGER</th><th scope="col">PRIZE</th></tr></thead>
                 <tbody id="hsRows"><tr><td colspan="4">LOADING...</td></tr></tbody>
             </table>
         </div>
     </section>
 
     <section class="stage wrap" id="credits" data-coin="3">
-        <div class="stage-head"><small>THANK YOU</small><h2>קרדיטים</h2></div>
-        <div class="switch" role="group" aria-label="טווח זמן">
+        <div class="stage-head"><small lang="en">THANK YOU</small><h2>קרדיטים</h2></div>
+        <div class="switch" role="group" aria-label="טווח זמן" lang="en">
             <button type="button" data-range="lifetime" aria-pressed="true">ALL TIME</button>
             <button type="button" data-range="weekly" aria-pressed="false">THIS WEEK</button>
         </div>
-        <div class="credits-box frame" aria-label="רשימת התומכים">
+        <div class="credits-box frame" role="region" aria-label="רשימת התומכים" lang="en">
             <div class="credits-roll" id="roll"></div>
         </div>
     </section>
 </main>
 
-<footer dir="ltr">© 2026 Created by M4OR</footer>
+<footer>
+    <nav class="foot-links" aria-label="מידע על האתר">
+        <a href="#accessibility-statement" data-dialog="statement">הצהרת נגישות</a>
+        <a href="#privacy-policy" data-dialog="privacy">מדיניות פרטיות</a>
+    </nav>
+    <p dir="ltr" lang="en">© 2026 Created by M4OR</p>
+</footer>
 
-<nav class="hud" aria-label="התקדמות בשלב">
+<button type="button" class="a11y-btn" id="a11yBtn" aria-label="תפריט נגישות" aria-haspopup="dialog" aria-controls="a11yPanel" aria-expanded="false">
+    <svg viewBox="0 0 12 12" aria-hidden="true" fill="currentColor"><rect x="5" y="0" width="2" height="2"/><rect x="1" y="3" width="10" height="1"/><rect x="5" y="4" width="2" height="4"/><rect x="4" y="8" width="1" height="4"/><rect x="7" y="8" width="1" height="4"/><rect x="0" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/></svg>
+</button>
+
+<dialog class="pf-dlg a11y-panel" id="a11yPanel" aria-labelledby="a11yTitle">
+    <div class="dlg-head"><h2 id="a11yTitle">התאמות נגישות</h2><button type="button" class="dlg-x" data-close aria-label="סגירת תפריט הנגישות">X</button></div>
+    <div class="dlg-body">
+        <h3 class="a11y-cat" id="catProf">פרופילים מוכנים</h3>
+        <p class="a11y-note">לחיצה על פרופיל מסמנת את ההתאמות שלו. אפשר לשנות כל אחת מהן בהמשך.</p>
+        <div class="a11y-profs" role="group" aria-labelledby="catProf">
+            <button type="button" class="a11y-prof" data-prof="vision" aria-pressed="false"><b>ראייה ירודה</b><small>טקסט גדול (125%), ניגודיות כהה, גופן קריא, כותרות גדולות, הדגשת קישורים והאלמנט הפעיל, סמן גדול</small></button>
+            <button type="button" class="a11y-prof" data-prof="dyslexia" aria-pressed="false"><b>דיסלקציה וקושי בקריאה</b><small>גופן קריא, ריווח אותיות, מילים ושורות, מדריך קריאה</small></button>
+            <button type="button" class="a11y-prof" data-prof="adhd" aria-pressed="false"><b>קשב וריכוז</b><small>עצירת אנימציות, מיקוד קריאה והדגשת כותרות</small></button>
+            <button type="button" class="a11y-prof" data-prof="motion" aria-pressed="false"><b>רגישות לתנועה והבהובים</b><small>עצירת אנימציות ורוויה נמוכה</small></button>
+            <button type="button" class="a11y-prof" data-prof="motor" aria-pressed="false"><b>ניווט במקלדת ומוטוריקה</b><small>טקסט מוגדל (112%), הדגשת האלמנט הפעיל והקישורים, סמן גדול ועצירת אנימציות</small></button>
+        </div>
+        <h3 class="a11y-cat" id="catColor">ניגודיות וצבע</h3>
+        <div class="a11y-opts" role="group" aria-labelledby="catColor">
+            <button type="button" class="a11y-opt" data-opt="contrast" data-group="tone" aria-pressed="false">ניגודיות כהה</button>
+            <button type="button" class="a11y-opt" data-opt="light" data-group="tone" aria-pressed="false">ניגודיות בהירה</button>
+            <button type="button" class="a11y-opt" data-opt="mono" data-group="color" aria-pressed="false">מונוכרום</button>
+            <button type="button" class="a11y-opt" data-opt="sathi" data-group="color" aria-pressed="false">רוויה גבוהה</button>
+            <button type="button" class="a11y-opt" data-opt="satlo" data-group="color" aria-pressed="false">רוויה נמוכה</button>
+        </div>
+        <h3 class="a11y-cat" id="catText">טקסט</h3>
+        <div class="a11y-size" role="group" aria-labelledby="sizeLbl">
+            <span id="sizeLbl">גודל טקסט</span>
+            <button type="button" data-size="-1" aria-label="הקטנת טקסט">A-</button>
+            <output id="sizeVal" aria-live="polite">100%</output>
+            <button type="button" data-size="1" aria-label="הגדלת טקסט">A+</button>
+        </div>
+        <div class="a11y-opts" role="group" aria-labelledby="catText">
+            <button type="button" class="a11y-opt" data-opt="letter" aria-pressed="false">ריווח אותיות</button>
+            <button type="button" class="a11y-opt" data-opt="word" aria-pressed="false">ריווח בין מילים</button>
+            <button type="button" class="a11y-opt" data-opt="line" aria-pressed="false">ריווח בין שורות</button>
+            <button type="button" class="a11y-opt" data-opt="bigh" aria-pressed="false">הגדלת כותרות</button>
+            <button type="button" class="a11y-opt" data-opt="font" aria-pressed="false">גופן קריא</button>
+        </div>
+        <h3 class="a11y-cat" id="catRead">קריאה וניווט</h3>
+        <div class="a11y-opts" role="group" aria-labelledby="catRead">
+            <button type="button" class="a11y-opt" data-opt="guide" aria-pressed="false">מדריך קריאה</button>
+            <button type="button" class="a11y-opt" data-opt="mask" aria-pressed="false">מיקוד קריאה</button>
+            <button type="button" class="a11y-opt" data-opt="links" aria-pressed="false">הדגשת קישורים</button>
+            <button type="button" class="a11y-opt" data-opt="hlh" aria-pressed="false">הדגשת כותרות</button>
+            <button type="button" class="a11y-opt" data-opt="focus" aria-pressed="false">הדגשת האלמנט הפעיל</button>
+        </div>
+        <h3 class="a11y-cat" id="catView">תצוגה</h3>
+        <div class="a11y-opts" role="group" aria-labelledby="catView">
+            <button type="button" class="a11y-opt" data-opt="cursor" aria-pressed="false">סמן עכבר גדול</button>
+            <button type="button" class="a11y-opt" data-opt="noimg" aria-pressed="false">הסתרת תמונות ורקעים</button>
+            <button type="button" class="a11y-opt" data-opt="still" aria-pressed="false">עצירת אנימציות</button>
+        </div>
+        <div class="a11y-foot">
+            <button type="button" class="a11y-reset" id="a11yReset">איפוס כל ההגדרות</button>
+            <button type="button" class="a11y-close" data-close>סגירה</button>
+            <a href="#accessibility-statement" data-dialog="statement">הצהרת נגישות</a>
+        </div>
+    </div>
+</dialog>
+
+<dialog class="pf-dlg doc" id="dlg-statement" aria-labelledby="statementTitle">
+    <div class="dlg-head"><h2 id="statementTitle">הצהרת נגישות</h2><button type="button" class="dlg-x" data-close aria-label="סגירת הצהרת הנגישות">X</button></div>
+    <div class="dlg-body">
+        <p class="updated">עדכון אחרון: 21 בדצמבר 2026</p>
+        <h3>על האתר</h3>
+        <p>זה דף הקישורים הרשמי של PedroFederer. יש בו קישורים לערוצים ברשתות, קוד ההנחה של נותן החסות, הלידרבורד החודשי של CSGORoll ורשימת התומכים בערוץ ב-Kick. חשוב לנו שכל מי שנכנס יוכל להשתמש בו בנוחות, כולל אנשים עם מוגבלות.</p>
+        <h3>רמת ההתאמה</h3>
+        <p>האתר הותאם לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולפי התקן הישראלי ת"י 5568, שמבוסס על הנחיות WCAG 2.0 של ארגון W3C ברמה AA. ההתאמות נבדקו בגרסאות העדכניות של Chrome, Edge, Firefox ו-Safari, במחשב ובטלפון.</p>
+        <h3>מה הותאם באתר</h3>
+        <ul>
+            <li>אפשר לנווט בכל האתר במקלדת בלבד (Tab, Shift+Tab, Enter ו-Esc), והרכיב שבפוקוס מסומן בבירור. בתחילת העמוד יש קישור "דילוג לתוכן הראשי".</li>
+            <li>מבנה הכותרות מסודר, קטעים באנגלית מסומנים כאנגלית, ולתמונות שמעבירות מידע יש תיאור טקסט. תמונות קישוטיות מוסתרות מקוראי מסך.</li>
+            <li>קישורים שנפתחים בכרטיסייה חדשה מסומנים כך לקוראי מסך.</li>
+            <li>ניגודיות הצבעים של הטקסטים עומדת ביחס הנדרש. לטבלת הלידרבורד יש כותרות עמודה ותיאור, ומצב הכפתורים (למשל בחירת טווח הזמן ברשימת התומכים) מוקרא.</li>
+            <li>מי שהגדיר במכשיר "הפחתת תנועה" רואה את האתר בלי אנימציות.</li>
+            <li>האתר מותאם לטלפון ולהגדלת טקסט עד 200% בלי שתוכן ייעלם.</li>
+        </ul>
+        <h3>תפריט הנגישות</h3>
+        <p>בפס התחתון של המסך, בצד שמאל, יש כפתור נגישות קבוע (הוא לא מסתיר תוכן באף מצב). בראש התפריט שהוא פותח יש פרופילים מוכנים. כל פרופיל מסמן בלחיצה אחת כמה התאמות שמתאימות לקבוצה מסוימת, ואחר כך אפשר לשנות כל התאמה ידנית:</p>
+        <ul>
+            <li><b>ראייה ירודה:</b> טקסט גדול (125%), ניגודיות כהה, גופן קריא, כותרות גדולות, הדגשת קישורים והאלמנט הפעיל, סמן גדול.</li>
+            <li><b>דיסלקציה וקושי בקריאה:</b> גופן קריא, ריווח אותיות, מילים ושורות, מדריך קריאה.</li>
+            <li><b>קשב וריכוז:</b> עצירת אנימציות, מיקוד קריאה והדגשת כותרות.</li>
+            <li><b>רגישות לתנועה והבהובים:</b> עצירת אנימציות ורוויה נמוכה.</li>
+            <li><b>ניווט במקלדת ומוטוריקה:</b> טקסט מוגדל (112%), הדגשת האלמנט הפעיל והקישורים, סמן גדול ועצירת אנימציות.</li>
+        </ul>
+        <p>מתחת לפרופילים, כל ההתאמות מסודרות בארבע קטגוריות:</p>
+        <ul>
+            <li><b>ניגודיות וצבע:</b> ניגודיות כהה (רקע שחור וטקסט בהיר), ניגודיות בהירה (רקע לבן וטקסט שחור), מונוכרום (גווני אפור), רוויה גבוהה ורוויה נמוכה.</li>
+            <li><b>טקסט:</b> הגדלת טקסט בארבע רמות (עד 150%), ריווח אותיות, ריווח בין מילים, ריווח בין שורות, הגדלת כותרות וגופן קריא במקום גופן הפיקסלים.</li>
+            <li><b>קריאה וניווט:</b> מדריך קריאה (פס שעוקב אחרי העכבר, האצבע או הפוקוס), מיקוד קריאה (מחשיך את המסך חוץ מפס צר סביב השורה הנקראת), הדגשת קישורים, הדגשת כותרות והדגשה בולטת של האלמנט שנמצאים עליו.</li>
+            <li><b>תצוגה:</b> סמן עכבר גדול, הסתרת תמונות ורקעים מצוירים ועצירת אנימציות.</li>
+        </ul>
+        <p>אפשר לשלב כמה התאמות יחד. כברירת מחדל אף התאמה לא מופעלת. ההגדרות שבוחרים נשמרות רק בדפדפן שלך, וכפתור "איפוס כל ההגדרות" מבטל את כל ההתאמות והפרופילים ומחזיר הכול למצב הרגיל. התפריט נסגר בכפתור X, בכפתור "סגירה", במקש Esc או בלחיצה מחוץ לו.</p>
+        <h3>מה עדיין לא נגיש במלואו</h3>
+        <ul>
+            <li>נתוני הלידרבורד, רשימת התומכים וסטטוס השידור מגיעים משירותים חיצוניים (Kick ו-CSGORoll). שמות המשתמשים מוצגים כמו שהם מתקבלים, ולכן לפעמים יש בהם סימנים מיוחדים, שפות שונות או כוכביות במקום חלק מהאותיות.</li>
+            <li>חלק מהכותרות והטבלאות כתובות בגופן פיקסלים בסגנון משחקי ארקייד. מי שמתקשה לקרוא אותו יכול לבחור "גופן קריא" בתפריט הנגישות.</li>
+            <li>הקישורים מובילים לאתרים חיצוניים (Kick, YouTube, Discord, TikTok, Instagram, Reddit וכלבו יהודה). הנגישות שלהם באחריות הבעלים של כל אתר.</li>
+        </ul>
+        <p>נתקלת בבעיה שלא מופיעה כאן? נשמח לשמוע עליה.</p>
+        <h3>פנייה בנושא נגישות</h3>
+        <p>אם חלק באתר לא נגיש לך, או שיש לך הצעה לשיפור, אפשר לפנות לרכז הנגישות:</p>
+        <ul class="contact">
+            <li>רכז נגישות: <span lang="en">M4OR</span></li>
+            <li>מייל: <a href="mailto:pedrofedererlive@gmail.com" lang="en">pedrofedererlive@gmail.com</a></li>
+        </ul>
+        <p>כדי שנוכל לטפל בפנייה מהר, כדאי לכתוב מה הבעיה, באיזה חלק של האתר היא קרתה, ובאיזה דפדפן, מכשיר או טכנולוגיה מסייעת השתמשת. נחזור אליך בהקדם.</p>
+    </div>
+</dialog>
+
+<dialog class="pf-dlg doc" id="dlg-privacy" aria-labelledby="privacyTitle">
+    <div class="dlg-head"><h2 id="privacyTitle">מדיניות פרטיות</h2><button type="button" class="dlg-x" data-close aria-label="סגירת מדיניות הפרטיות">X</button></div>
+    <div class="dlg-body">
+        <p class="updated">עדכון אחרון: 21 בדצמבר 2026</p>
+        <h3>בקצרה</h3>
+        <p>אין באתר הרשמה, טפסים או כלי מדידת תנועה (אנליטיקס), והוא לא שומר עוגיות (cookies) משלו. אנחנו לא אוספים, לא שומרים ולא מוכרים מידע אישי עליך. בהמשך מפורט מה כן נשמר במכשיר שלך, ולאילו שירותים חיצוניים הדפדפן פונה כשהאתר נטען.</p>
+        <h3>מי אנחנו</h3>
+        <p>זה דף הקישורים הרשמי של PedroFederer. את האתר בנה ומתחזק <span lang="en">M4OR</span>. לשאלות ולבקשות בנושא פרטיות: <a href="mailto:pedrofedererlive@gmail.com" lang="en">pedrofedererlive@gmail.com</a>.</p>
+        <h3>מה נשמר במכשיר שלך</h3>
+        <p>האתר משתמש באחסון המקומי של הדפדפן (localStorage) לשני דברים בלבד:</p>
+        <ul>
+            <li><code>leaderboard_latest_cache</code>: עותק של טבלת הלידרבורד האחרונה שנטענה, כדי שבביקור הבא הטבלה תופיע מהר. יש בו רק את נתוני הטבלה הציבוריים, ושום דבר עליך.</li>
+            <li><code>pf_a11y</code>: ההגדרות שבחרת בתפריט הנגישות. הוא נוצר רק אם שינית הגדרה.</li>
+        </ul>
+        <p>המידע הזה נשאר במכשיר שלך ולא נשלח אלינו או לאף אחד אחר. אפשר למחוק אותו בכל רגע דרך הגדרות הדפדפן (מחיקת נתוני אתרים). את הגדרות הנגישות אפשר למחוק גם בכפתור "איפוס הגדרות" שבתפריט הנגישות.</p>
+        <h3>שירותים חיצוניים שהאתר טוען</h3>
+        <p>כדי להציג תוכן עדכני, הדפדפן שלך פונה לשירותים חיצוניים. כמו בכל פנייה באינטרנט, הם מקבלים את כתובת ה-IP שלך ופרטים טכניים בסיסיים על הדפדפן, וכל אחד מהם פועל לפי מדיניות הפרטיות שלו:</p>
+        <ul>
+            <li><span lang="en">GitHub Pages</span>: שירות האחסון של האתר. הוא עשוי לשמור יומני גישה טכניים.</li>
+            <li><span lang="en">Google Fonts</span>: הגופנים Rubik ו-Press Start 2P נטענים מהשרתים של Google.</li>
+            <li><span lang="en">Kick (kick.com)</span>: סטטוס השידור ורשימת מעניקי המנויים (Gifted Subs).</li>
+            <li><span lang="en">nickpf.com</span>: נתוני הלידרבורד החודשי של CSGORoll.</li>
+            <li>שירותי ביניים (proxy): <span lang="en">api.allorigins.win</span>, <span lang="en">api.codetabs.com</span> ו-<span lang="en">corsproxy.io</span>. כשפנייה ישירה ל-Kick או ל-nickpf.com לא מצליחה, הבקשה עוברת דרכם.</li>
+        </ul>
+        <p>האתר לא שולח לשירותים האלה שום מידע מעבר לבקשה לקבל את הנתונים.</p>
+        <h3>מידע שמוצג באתר</h3>
+        <p>בטבלאות מופיעים שמות משתמש של תומכים בערוץ ושל משתתפים בלידרבורד, כפי שהם מתפרסמים בפומבי ב-Kick וב-CSGORoll (ב-CSGORoll חלק מכל שם מוסתר). מי שמופיע ברשימה ורוצה שהשם שלו יוסר מוזמן לכתוב לנו, ונעשה כמיטב יכולתנו. ייתכן שיהיה צריך לשנות גם את הגדרות הפרטיות בפלטפורמה עצמה.</p>
+        <h3>קישורים לאתרים אחרים</h3>
+        <p>הקישורים באתר מובילים לאתרים אחרים (Kick, YouTube, Discord, TikTok, Instagram, Reddit וכלבו יהודה). האתר לא עוקב אחרי לחיצות. באתרים האלה, וגם כשמשתמשים בקודי ההנחה וההצטרפות, חלה מדיניות הפרטיות של כל אתר.</p>
+        <h3>קטינים</h3>
+        <p>התוכן שקשור ל-CSGORoll מיועד לבני 18 ומעלה בלבד.</p>
+        <h3>שינויים במדיניות</h3>
+        <p>אם משהו באתר ישתנה, למשל יתווסף שירות חיצוני חדש, נעדכן את המסמך הזה ואת תאריך העדכון שבראשו.</p>
+    </div>
+</dialog>
+
+<div class="hud" aria-hidden="true">
     <div><div class="lbl">COINS</div><div class="val"><span id="coins">0</span>/4</div></div>
     <div class="track" id="track"><div class="runner" id="runner"></div></div>
     <div><div class="lbl">LIVES</div><div class="val">♥♥♥</div></div>
-</nav>
+</div>
 
-<script src="site-data.js?v=13.0-tiger-arcade"></script>
+<script src="site-data.js?v=14.0-a11y"></script>
 <script>
 (function () {
     "use strict";
@@ -549,8 +950,8 @@ main, footer { position: relative; z-index: 1; }
     document.getElementById("levelList").innerHTML = LINKS.map((l, i) => `
         <a class="level frame${l.id === "kick" ? " boss" : ""}" href="${l.url}" target="_blank" rel="noopener">
             <span class="ic"><img src="${img(l.img)}" alt=""></span>
-            <span><b>${l.name}</b><small>${esc(l.handle)}</small></span>
-            <span class="go">GO</span>
+            <span><b lang="en">${l.name}</b><small><bdi>${esc(l.handle)}</bdi></small>${l.id === "kick" ? '<span class="live" id="liveStatus" lang="en" hidden><i class="dot" aria-hidden="true"></i><span class="live-label"></span></span>' : ""}<span class="sr-only"> (נפתח בכרטיסייה חדשה)</span></span>
+            <span class="go" lang="en" aria-hidden="true">GO</span>
         </a>`).join("");
 
     /* ---------- צ'יט: האותיות "מוקלדות" כשהאזור נכנס למסך ---------- */
@@ -630,9 +1031,21 @@ main, footer { position: relative; z-index: 1; }
         new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.remove("on")); }), { rootMargin: "-45% 0px -50% 0px" }).observe(document.getElementById("start"));
     }
 
+    /* ---------- סטטוס שידור בכרטיס של Kick ----------
+       לא ידוע = לא מציגים כלום. כשהבדיקה נכשלת שומרים את הסטטוס האחרון רק לזמן קצר,
+       ואם אין תשובה תקינה כמה דקות - מסתירים, כדי לא להציג סטטוס שכבר לא נכון. */
+    const liveEl = document.getElementById("liveStatus");
+    let liveCheckedAt = 0;
     PF.onLive(live => {
-        if (!live) return;
-        document.querySelectorAll(".live-label").forEach(el => el.textContent = "LIVE NOW");
+        if (!liveEl) return;
+        if (live === null) {
+            if (Date.now() - liveCheckedAt > 4 * 60 * 1000) liveEl.hidden = true;
+            return;
+        }
+        liveCheckedAt = Date.now();
+        liveEl.classList.toggle("on", live);
+        liveEl.querySelector(".live-label").textContent = live ? "LIVE NOW" : "OFFLINE";
+        liveEl.hidden = false;
     });
 })();
 </script>
@@ -789,6 +1202,180 @@ main, footer { position: relative; z-index: 1; }
         heroEl.classList.add("play"); io.observe(heroEl);
         document.querySelectorAll(".scene").forEach(function (el) { io.observe(el); });
     } else document.querySelectorAll(".scene").forEach(function (el) { el.classList.add("play"); });
+})();
+</script>
+
+<script>
+/* ===== תפריט נגישות + חלונות הצהרת נגישות / מדיניות פרטיות =====
+   ההגדרות נשמרות ב-localStorage (pf_a11y) רק אצל המבקר שבחר בהן. */
+(function () {
+    "use strict";
+    var root = document.documentElement, KEY = "pf_a11y";
+    var OPTS = ["contrast", "light", "mono", "sathi", "satlo", "letter", "word", "line", "bigh", "font", "guide", "mask", "links", "hlh", "focus", "cursor", "noimg", "still"];
+    var SIZES = ["100%", "112%", "125%", "150%"];
+    var state = {};
+    try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+    if (state.spacing === true) { state.letter = state.word = state.line = true; }
+    delete state.spacing;
+    state.text = Math.min(3, Math.max(0, parseInt(state.text, 10) || 0));
+
+    var panel = document.getElementById("a11yPanel"), btn = document.getElementById("a11yBtn");
+    var sizeVal = document.getElementById("sizeVal");
+    var dec = panel.querySelector('[data-size="-1"]'), inc = panel.querySelector('[data-size="1"]');
+    var optBtns = panel.querySelectorAll("[data-opt]");
+    var profBtns = panel.querySelectorAll("[data-prof]");
+    /* פרופילים מוכנים: כל פרופיל מסמן כמה התאמות. פרופיל מסומן כל עוד כל ההתאמות שלו פעילות,
+       כך ששינוי ידני של אחת מהן מוריד את הסימון. אפשר לשלב כמה פרופילים. */
+    var PROFILES = {
+        vision:   { text: 2, opts: ["contrast", "font", "bigh", "links", "focus", "cursor"] },
+        dyslexia: { text: 0, opts: ["font", "letter", "word", "line", "guide"] },
+        adhd:     { text: 0, opts: ["still", "mask", "hlh"] },
+        motion:   { text: 0, opts: ["still", "satlo"] },
+        motor:    { text: 1, opts: ["focus", "links", "cursor", "still"] }
+    };
+    function groupOf(k) { var b = panel.querySelector('[data-opt="' + k + '"]'); return b && b.dataset.group; }
+    function setOpt(k, on) {
+        var g = groupOf(k);
+        if (on && g) optBtns.forEach(function (o) { if (o.dataset.group === g) state[o.dataset.opt] = false; });
+        state[k] = on;
+    }
+    function profOn(name) {
+        var pr = PROFILES[name];
+        return state.text >= pr.text && pr.opts.every(function (k) { return state[k] === true; });
+    }
+
+    function apply() {
+        for (var i = 1; i <= 3; i++) root.classList.toggle("a11y-text-" + i, state.text === i);
+        OPTS.forEach(function (k) { root.classList.toggle("a11y-" + k, state[k] === true); });
+        optBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(state[b.dataset.opt] === true)); });
+        profBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(profOn(b.dataset.prof))); });
+        sizeVal.textContent = SIZES[state.text];
+        dec.disabled = state.text === 0; inc.disabled = state.text === 3;
+        guideOn();
+        dispatchEvent(new Event("resize"));
+    }
+    function save() {
+        var out = {}, any = false;
+        if (state.text > 0) { out.text = state.text; any = true; }
+        OPTS.forEach(function (k) { if (state[k] === true) { out[k] = true; any = true; } });
+        try { any ? localStorage.setItem(KEY, JSON.stringify(out)) : localStorage.removeItem(KEY); } catch (e) { /* מצב פרטי */ }
+    }
+    panel.querySelectorAll("[data-size]").forEach(function (b) {
+        b.addEventListener("click", function () {
+            state.text = Math.min(3, Math.max(0, state.text + Number(b.dataset.size)));
+            apply(); save();
+            if (b.disabled) (b === dec ? inc : dec).focus();
+        });
+    });
+    /* אפשרויות באותה קבוצה (ניגודיות כהה/בהירה, מונוכרום/רוויה) מבטלות זו את זו */
+    optBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+            var k = b.dataset.opt, on = !state[k], g = b.dataset.group;
+            if (on && g) optBtns.forEach(function (o) { if (o.dataset.group === g) state[o.dataset.opt] = false; });
+            state[k] = on; apply(); save();
+        });
+    });
+    profBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+            var name = b.dataset.prof, pr = PROFILES[name];
+            if (!profOn(name)) {
+                pr.opts.forEach(function (k) { setOpt(k, true); });
+                state.text = Math.max(state.text, pr.text);
+            } else {
+                /* כיבוי: מורידים רק התאמות שאף פרופיל פעיל אחר לא צריך */
+                var others = Object.keys(PROFILES).filter(function (n) { return n !== name && profOn(n); });
+                var keep = {}, keepText = 0;
+                others.forEach(function (n) { PROFILES[n].opts.forEach(function (k) { keep[k] = true; }); keepText = Math.max(keepText, PROFILES[n].text); });
+                pr.opts.forEach(function (k) { if (!keep[k]) state[k] = false; });
+                if (pr.text && state.text === pr.text) state.text = keepText;
+            }
+            apply(); save();
+        });
+    });
+    document.getElementById("a11yReset").addEventListener("click", function () {
+        state = { text: 0 }; apply(); save();
+    });
+
+    /* ----- מדריך קריאה / מיקוד קריאה: עוקבים אחרי העכבר, האצבע והפוקוס ----- */
+    var bar = null, mt = null, mb = null, gy = innerHeight / 2, raf = 0, listening = false;
+    function mk(cls) { var d = document.createElement("div"); d.className = cls; d.setAttribute("aria-hidden", "true"); document.body.appendChild(d); return d; }
+    function place() {
+        raf = 0;
+        var fs = parseFloat(getComputedStyle(root).fontSize) || 16, half = Math.round(fs * 2.6);
+        bar.style.transform = "translateY(" + Math.round(gy + fs * 0.9) + "px)";
+        mt.style.height = Math.max(0, gy - half) + "px";
+        mb.style.height = Math.max(0, innerHeight - gy - half) + "px";
+    }
+    function moveTo(y) { gy = Math.max(0, Math.min(innerHeight, y)); if (!raf) raf = requestAnimationFrame(place); }
+    function onPointer(e) { if (e.pointerType !== "touch") moveTo(e.clientY); }
+    function onTouch(e) { if (e.touches && e.touches[0]) moveTo(e.touches[0].clientY); }
+    function onFocus(e) {
+        var t = e.target; if (!t || !t.getBoundingClientRect || t === document.body) return;
+        var r = t.getBoundingClientRect(); if (r.height) moveTo(r.top + Math.min(r.height, 60) / 2);
+    }
+    function guideOn() {
+        var need = state.guide === true || state.mask === true;
+        if (need && !bar) { bar = mk("rg-bar"); mt = mk("rg-mask t"); mb = mk("rg-mask b"); }
+        if (need && !listening) {
+            addEventListener("pointermove", onPointer, { passive: true });
+            addEventListener("touchstart", onTouch, { passive: true });
+            addEventListener("touchmove", onTouch, { passive: true });
+            document.addEventListener("focusin", onFocus);
+            listening = true;
+        } else if (!need && listening) {
+            removeEventListener("pointermove", onPointer);
+            removeEventListener("touchstart", onTouch);
+            removeEventListener("touchmove", onTouch);
+            document.removeEventListener("focusin", onFocus);
+            listening = false;
+        }
+        if (need) moveTo(gy);
+    }
+    addEventListener("resize", function () { if (listening) moveTo(gy); });
+
+    /* פתיחה/סגירה של חלונות: <dialog> מודאלי - המקלדת נשארת בתוך החלון, Esc סוגר,
+       ובסגירה הפוקוס חוזר למה שפתח את החלון */
+    var opener = new WeakMap();
+    function open(dlg, from) {
+        if (!dlg || dlg.open) return;
+        document.querySelectorAll("dialog[open]").forEach(function (d) { if (d !== dlg) d.close(); });
+        opener.set(dlg, from || document.activeElement);
+        dlg.showModal();
+        if (dlg === panel) btn.setAttribute("aria-expanded", "true");
+        var body = dlg.querySelector(".dlg-body"); if (body) body.scrollTop = 0;
+    }
+    document.querySelectorAll("dialog.pf-dlg").forEach(function (dlg) {
+        dlg.addEventListener("close", function () {
+            if (dlg === panel) btn.setAttribute("aria-expanded", "false");
+            var o = opener.get(dlg);
+            if (o && document.contains(o) && o.focus) o.focus();
+            if (location.hash === "#accessibility-statement" || location.hash === "#privacy-policy") history.replaceState(null, "", location.pathname + location.search);
+        });
+        dlg.querySelectorAll("[data-close]").forEach(function (x) { x.addEventListener("click", function () { dlg.close(); }); });
+        /* לחיצה על הרקע הכהה מסביב סוגרת */
+        dlg.addEventListener("click", function (e) {
+            if (e.target !== dlg) return;
+            var r = dlg.getBoundingClientRect();
+            if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+        });
+    });
+    btn.addEventListener("click", function () { panel.open ? panel.close() : open(panel, btn); });
+
+    var DLG = { statement: document.getElementById("dlg-statement"), privacy: document.getElementById("dlg-privacy") };
+    document.querySelectorAll("[data-dialog]").forEach(function (a) {
+        a.addEventListener("click", function (e) {
+            e.preventDefault();
+            /* מתוך תפריט הנגישות: בסגירה חוזרים לכפתור הנגישות */
+            var from = panel.contains(a) ? btn : a;
+            open(DLG[a.dataset.dialog], from);
+        });
+    });
+    /* קישור ישיר: ...#accessibility-statement או ...#privacy-policy */
+    var byHash = { "#accessibility-statement": DLG.statement, "#privacy-policy": DLG.privacy };
+    if (byHash[location.hash]) open(byHash[location.hash], document.querySelector('[data-dialog][href="' + location.hash + '"]'));
+    addEventListener("hashchange", function () { if (byHash[location.hash]) open(byHash[location.hash]); });
+
+    apply(); save();
 })();
 </script>
 </body>
