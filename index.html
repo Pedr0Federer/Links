@@ -240,6 +240,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .credits-roll p.first .n { font-size: 1.1rem; color: var(--gold-hi); }
 .credits-roll p.first .q { font-size: 0.85rem; }
 .credits-roll p.star { justify-content: center; font-weight: 900; font-size: 1.3rem; color: var(--gold-hi); }
+/* שבוע חדש: הטבלה השבועית עוד ריקה */
+.empty-week { display: grid; justify-items: center; gap: 10px; margin: 18px auto 4px; padding: 20px 18px; max-width: 520px; text-align: center; background: rgba(0, 0, 0, 0.35); box-shadow: inset 0 0 0 3px rgba(255, 204, 51, 0.35); }
+.empty-week.full { grid-column: 1 / -1; margin-top: 22px; padding: 26px 20px; }
+.empty-week b { direction: ltr; font-size: 0.85rem; line-height: 1.4; color: var(--gold); text-shadow: 2px 2px 0 #8a5600; }
+.empty-week.full b { font-size: 1.1rem; }
+.empty-week span { font-family: var(--he); font-weight: 800; font-size: 1.02rem; line-height: 1.5; color: var(--ivory); direction: rtl; }
+.empty-week bdi { white-space: nowrap; }
+.empty-week small { max-width: 40ch; font-size: 0.88rem; line-height: 1.6; color: var(--muted); direction: rtl; }
+.a11y-light .empty-week, .a11y-contrast .empty-week { background: none; box-shadow: inset 0 0 0 3px currentColor; }
+.a11y-light .empty-week b { text-shadow: none; }
 .switch { display: flex; justify-content: center; gap: 10px; margin-bottom: 18px; }
 .switch button { padding: 10px 14px; font-family: var(--pixel); font-size: 0.7rem; color: var(--muted); box-shadow: inset 0 0 0 2px var(--muted); }
 .switch button[aria-pressed="true"] { color: #120a00; background: var(--gold); box-shadow: none; }
@@ -936,7 +946,7 @@ html.a11y-font { --pixel: 'Rubik', system-ui, sans-serif; }
     <div><div class="lbl">LIVES</div><div class="val">♥♥♥</div></div>
 </div>
 
-<script src="site-data.js?v=14.0-a11y"></script>
+<script src="site-data.js?v=14.1-empty-week"></script>
 <script>
 (function () {
     "use strict";
@@ -981,11 +991,33 @@ html.a11y-font { --pixel: 'Rubik', system-ui, sans-serif; }
         const g = donors && donors.gifts ? donors.gifts[range] || [] : [];
         const ORD = ["1ST", "2ND", "3RD", "4TH", "5TH", "6TH", "7TH", "8TH", "9TH", "10TH"];
         const line = (x, i, unit) => `<p${i === 0 ? ' class="first"' : ""}><span class="rk r${i + 1}">${ORD[i]}</span><span class="n">${esc(x.username)}</span><i class="dots"></i><span class="q">${fmt(x.quantity)} <small>${unit}</small></span></p>`;
-        document.getElementById("roll").innerHTML =
-            `<div class="col"><h3>TOP KICKS</h3>${k.slice(0, 10).map((x, i) => line(x, i, "KICKS")).join("")}</div>` +
-            (g.length ? `<div class="col"><h3>GIFTED SUBS</h3>${g.slice(0, 10).map((x, i) => line(x, i, "SUBS")).join("")}</div>` : "") +
-            `<p class="thanks">THANKS FOR PLAYING</p>`;
-        document.getElementById("roll").classList.toggle("two", g.length > 0);
+        /* טבלה שבועית ריקה (רק כשהנתונים באמת נטענו): הודעה על שבוע חדש במקום רשימה ריקה */
+        const weekly = range === "weekly";
+        const kEmpty = weekly && !!(donors && donors.kicksLoaded) && k.length === 0;
+        const gEmpty = weekly && !!(donors && donors.gifts) && g.length === 0;
+        const showG = g.length > 0 || gEmpty;
+        const col = (title, list, unit, empty) => `<div class="col"><h3>${title}</h3>${empty ? emptyWeek(false) : list.slice(0, 10).map((x, i) => line(x, i, unit)).join("")}</div>`;
+        const roll = document.getElementById("roll");
+        if (kEmpty && (gEmpty || !showG)) {
+            roll.innerHTML = emptyWeek(true);
+            roll.classList.remove("two");
+            return;
+        }
+        roll.innerHTML = col("TOP KICKS", k, "KICKS", kEmpty) + (showG ? col("GIFTED SUBS", g, "SUBS", gEmpty) : "") + `<p class="thanks">THANKS FOR PLAYING</p>`;
+        roll.classList.toggle("two", showG);
+    }
+    /* שעת האיפוס השבועי של Kick (יום שני 00:00 UTC) בשעון ישראל - 02:00 בחורף, 03:00 בקיץ */
+    function resetTime() {
+        const now = new Date(), d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+        d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+        try { return d.toLocaleTimeString("he-IL", { timeZone: "Asia/Jerusalem", hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return "02:00"; }
+    }
+    function emptyWeek(full) {
+        return `<div class="empty-week${full ? " full" : ""}" lang="he" role="status">` +
+            `<b class="px" lang="en">NEW WEEK!</b>` +
+            `<span>שבוע חדש התחיל ועוד אין תומכים השבוע.</span>` +
+            (full ? `<small>הטבלה השבועית מתאפסת בכל יום שני ב-${resetTime()} (שעון ישראל). התמיכה הבאה תופיע כאן, ואת כל התומכים אפשר לראות ב-<bdi lang="en">ALL TIME</bdi>.</small>` : "") +
+            `</div>`;
     }
     PF.watchDonors(d => { donors = d; renderCredits(); });
     document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => {

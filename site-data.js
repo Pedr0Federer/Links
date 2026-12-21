@@ -141,15 +141,17 @@
 
     /* ===== תומכים: Gifted Subs מ-Kick (עם פרוקסי), Kicks מ-data/kicks.json =====
        בכישלון חולף שומרים את הנתונים האחרונים שהוצגו במקום לרוקן את הטבלה. */
-    let lastGifts = null, lastKicks = { lifetime: [], weekly: [] };
+    let lastGifts = null, lastKicks = { lifetime: [], weekly: [] }, kicksLoaded = false;
     async function refreshDonors(render) {
         const g = await fetchJsonWithProxyFallback("https://kick.com/api/v2/channels/pedrofederer/leaderboards?t=" + Date.now());
         if (g) lastGifts = { lifetime: Array.isArray(g.gifts) ? g.gifts : [], weekly: Array.isArray(g.gifts_week) ? g.gifts_week : [] };
         try {
             const k = await json(ROOT + "data/kicks.json?t=" + Date.now(), 8000);
             lastKicks = { lifetime: Array.isArray(k.lifetime) ? k.lifetime : [], weekly: Array.isArray(k.weekly) ? k.weekly : [] };
+            kicksLoaded = true;
         } catch (e) { /* נשארים עם הנתונים הקודמים */ }
-        render({ kicks: lastKicks, gifts: lastGifts });
+        /* kicksLoaded / gifts!==null: הנתונים באמת הגיעו - כדי שטבלה ריקה תוצג כ"שבוע חדש" רק כשהיא ריקה באמת */
+        render({ kicks: lastKicks, gifts: lastGifts, kicksLoaded });
     }
 
     /* ===== רענון כל 60 שניות + מיד כשחוזרים לטאב (כמו באתר המקורי) ===== */

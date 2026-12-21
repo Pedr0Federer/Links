@@ -44,10 +44,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
 
@@ -62,7 +62,25 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add data/kicks.json
-          git diff --staged --quiet && echo "No changes to commit" || (git commit -m "Auto-update Kicks leaderboard snapshot" && git push)
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Auto-update Kicks leaderboard snapshot"
+          # The CSGORoll leaderboard workflow, the hourly safety-net run of this workflow and
+          # manual commits can push to main between our checkout and our push, so `git push`
+          # races and gets rejected. Rebase our single snapshot commit onto the latest remote
+          # and retry a few times (same approach as update-leaderboard.yml).
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              echo "Pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "Push rejected on attempt $attempt, rebasing on latest main..."
+            git pull --rebase --autostash origin main
+          done
+          echo "Failed to push after 5 attempts"
+          exit 1
 
       # Runs regardless of whether the scrape/commit above succeeded (if: always()) - a
       # single failed scrape must not break the relay chain; the hourly schedule safety
