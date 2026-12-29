@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T16:21:06.647Z",
+  "generatedAt": "2026-12-29T00:45:09.924Z",
   "period": "2026-12",
   "code": "PF5",
   "monthlyReward": 2500,
@@ -11,7 +11,7 @@
     },
     {
       "name": "k****s",
-      "wagered": 58794,
+      "wagered": 64988,
       "avatar": "https://avatars.fastly.steamstatic.com/b4ec0bf154757200fcbaa3bc11f3777d261c0c08_full.jpg"
     },
     {
@@ -26,7 +26,7 @@
     },
     {
       "name": "I*F",
-      "wagered": 19223,
+      "wagered": 23562,
       "avatar": "https://avatars.fastly.steamstatic.com/543bb32f9249e6738288c0d3ac6987ee25983c41_full.jpg"
     },
     {
@@ -36,7 +36,7 @@
     },
     {
       "name": "T****d",
-      "wagered": 15251,
+      "wagered": 15252,
       "avatar": "https://avatars.fastly.steamstatic.com/8378f2062af5c85043aaad07c4eaa46767969e26_full.jpg"
     },
     {
@@ -56,7 +56,7 @@
     },
     {
       "name": "l**i",
-      "wagered": 8992,
+      "wagered": 9380,
       "avatar": "https://avatars.akamai.steamstatic.com/f65f48655d5b582990773ebf1cd1f66436f55f7c_full.jpg"
     },
     {
@@ -71,13 +71,13 @@
     },
     {
       "name": "O****\udd21",
-      "wagered": 4596,
+      "wagered": 4605,
       "avatar": "https://avatars.fastly.steamstatic.com/279e46af0976d461a704483ea59c61198ec305b4_full.jpg"
     },
     {
       "name": "k****y",
       "wagered": 4339,
-      "avatar": "https://avatars.fastly.steamstatic.com/2aa11d28f73be157f51c983f9dba87a07819f36a_full.jpg"
+      "avatar": "https://avatars.akamai.steamstatic.com/2aa11d28f73be157f51c983f9dba87a07819f36a_full.jpg"
     }
   ]
 }
