@@ -1,7 +1,13 @@
 {
-  "generatedAt": "2027-01-02T10:07:04.244Z",
+  "generatedAt": "2027-01-02T16:56:11.492Z",
   "period": "2027-01",
   "code": "PF5",
   "monthlyReward": 2500,
-  "players": []
+  "players": [
+    {
+      "name": "s****o",
+      "wagered": 2066,
+      "avatar": "https://avatars.akamai.steamstatic.com/da558491c706c7f445bcba3357e87412cd847d06_full.jpg"
+    }
+  ]
 }
